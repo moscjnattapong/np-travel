@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NP Travel | TOUR by Napapat - ทัวร์จีน ทัวร์เอเชีย ราคาพิเศษ</title>
+  <meta name="description" content="NP Travel บริการจัดทัวร์คุณภาพ ทัวร์จีน ทัวร์เอเชีย และทัวร์ทั่วโลก โดยทีมงานมืออาชีพ">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* Page-specific overrides */
+    .hero-search-box { margin-top: -40px; }
+    .popular-tours { padding-top: 100px; }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+       ============================================================ -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <!-- Logo -->
+      <a href="index.html" class="navbar-logo">
+        <div class="logo-icon"><span>NP</span></div>
+        <div class="logo-text-wrap">
+          <span class="logo-text-main">NP Travel</span>
+          <span class="logo-text-sub">Tour by Napapat</span>
+        </div>
+      </a>
+      <!-- Links -->
+      <ul class="navbar-links">
+        <li><a href="index.html" class="active">หน้าแรก</a></li>
+        <li><a href="packages.html">แพ็กเกจทัวร์</a></li>
+        <li><a href="tour-detail.html">ไฮไลท์ทัวร์</a></li>
+        <li><a href="booking.html">จองทัวร์</a></li>
+        <li><a href="contact.html">ติดต่อเรา</a></li>
+      </ul>
+      <!-- Actions -->
+      <div class="navbar-actions">
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="th">TH</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <a href="booking.html" class="navbar-book-btn">
+          <i class="fas fa-calendar-check"></i> จองเลย
+        </a>
+        <button class="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HERO SECTION
+       ============================================================ -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-pattern"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        ✈ ทัวร์จีน &amp; เอเชียระดับพรีเมียม
+      </div>
+      <h1>
+        สำรวจโลก<br>
+        <span>กับ NP Travel</span>
+      </h1>
+      <p class="hero-desc">
+        ประสบการณ์การท่องเที่ยวสุดพิเศษ ทีมงานมืออาชีพดูแลตลอดการเดินทาง
+        ราคาคุ้มค่า ไม่มีค่าใช้จ่ายแอบแฝง
+      </p>
+
+      <!-- Search Box -->
+      <div class="hero-search-box animate-on-scroll">
+        <h3><i class="fas fa-search" style="color:var(--red);margin-right:8px"></i>ค้นหาทัวร์ที่ใช่สำหรับคุณ</h3>
+        <div class="search-tabs">
+          <button class="search-tab active">🇨🇳 ทัวร์จีน</button>
+          <button class="search-tab">🌏 ทัวร์เอเชีย</button>
+          <button class="search-tab">🌍 ทัวร์ยุโรป</button>
+          <button class="search-tab">🏝️ ทัวร์ทะเล</button>
+        </div>
+        <div class="search-fields">
+          <div class="field-group">
+            <label><i class="fas fa-map-marker-alt"></i> จุดหมายปลายทาง</label>
+            <input type="text" id="hero-dest" placeholder="เช่น ปักกิ่ง, เซี่ยงไฮ้, จางเจียเจี้ย...">
+          </div>
+          <div class="field-group">
+            <label><i class="fas fa-calendar-alt"></i> วันเดินทาง</label>
+            <input type="date" id="hero-date">
+          </div>
+          <div class="field-group">
+            <label><i class="fas fa-users"></i> จำนวนผู้เดินทาง</label>
+            <select>
+              <option>1 คน</option>
+              <option selected>2 คน</option>
+              <option>3-4 คน</option>
+              <option>5+ คน</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label><i class="fas fa-clock"></i> ระยะเวลา</label>
+            <select>
+              <option>ทั้งหมด</option>
+              <option>3-5 วัน</option>
+              <option>6-8 วัน</option>
+              <option>9+ วัน</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>&nbsp;</label>
+            <button class="search-btn">
+              <i class="fas fa-search"></i> ค้นหา
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="num"><span class="counter" data-target="5000" data-suffix="+">5000+</span></div>
+          <div class="label">ลูกค้าพึงพอใจ</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num"><span class="counter" data-target="120" data-suffix="+">120+</span></div>
+          <div class="label">แพ็กเกจทัวร์</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num"><span class="counter" data-target="15" data-suffix=" ปี">15 ปี</span></div>
+          <div class="label">ประสบการณ์</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">4.9 <i class="fas fa-star" style="color:var(--gold);font-size:1.5rem"></i></div>
+          <div class="label">คะแนนเฉลี่ย</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       WHY CHOOSE US
+       ============================================================ -->
+  <section class="section section-light">
+    <div class="container">
+      <div class="section-header">
+        <span class="label">ทำไมต้องเลือก NP Travel</span>
+        <h2 class="section-title">บริการดี ราคาคุ้ม มั่นใจได้</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">เรามุ่งมั่นมอบประสบการณ์การเดินทางที่ดีที่สุดให้กับลูกค้าทุกท่าน</p>
+      </div>
+      <div class="grid-4">
+        <div class="feature-card animate-on-scroll">
+          <div class="feature-icon"><i class="fas fa-shield-halved"></i></div>
+          <h3>ปลอดภัย 100%</h3>
+          <p>ทุกทริปผ่านการวางแผนอย่างรอบคอบ มีประกันการเดินทาง และทีมงานดูแลตลอด 24 ชั่วโมง</p>
+        </div>
+        <div class="feature-card animate-on-scroll">
+          <div class="feature-icon"><i class="fas fa-tag"></i></div>
+          <h3>ราคาดีที่สุด</h3>
+          <p>รับประกันราคาดีที่สุด ไม่มีค่าใช้จ่ายซ่อนเร้น พร้อมโปรโมชั่นพิเศษตลอดปี</p>
+        </div>
+        <div class="feature-card animate-on-scroll">
+          <div class="feature-icon"><i class="fas fa-user-tie"></i></div>
+          <h3>ไกด์มืออาชีพ</h3>
+          <p>ไกด์ผู้เชี่ยวชาญ พูดภาษาไทย รู้จักสถานที่ดี พร้อมดูแลทุกความต้องการของคุณ</p>
+        </div>
+        <div class="feature-card animate-on-scroll">
+          <div class="feature-icon"><i class="fas fa-headset"></i></div>
+          <h3>บริการ 24/7</h3>
+          <p>ทีมงานพร้อมช่วยเหลือตลอด 24 ชั่วโมง ทั้งก่อนและระหว่างการเดินทาง</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       POPULAR TOURS
+       ============================================================ -->
+  <section class="section popular-tours" id="popular-tours">
+    <div class="container">
+      <div class="section-header">
+        <span class="label">แพ็กเกจยอดนิยม</span>
+        <h2 class="section-title">ทัวร์แนะนำ ฮิตที่สุด</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">แพ็กเกจทัวร์ที่ลูกค้าเลือกมากที่สุด ดีไซน์มาเพื่อคุณโดยเฉพาะ</p>
+      </div>
+      <div class="grid-3">
+
+        <!-- Card 1 -->
+        <div class="animate-on-scroll" data-category="china">
+          <div class="tour-card">
+            <div class="tour-card-img">
+              <img src="https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=600&q=80" alt="ปักกิ่ง" loading="lazy">
+              <span class="tour-card-badge hot">🔥 HOT</span>
+              <button class="tour-card-wishlist" aria-label="wishlist"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="tour-card-body">
+              <div class="tour-card-location"><i class="fas fa-map-marker-alt"></i> ปักกิ่ง, จีน</div>
+              <h3 class="tour-card-title">ปักกิ่ง กำแพงเมืองจีน พระราชวังต้องห้าม 6 วัน 5 คืน</h3>
+              <div class="tour-card-meta">
+                <span><i class="fas fa-clock"></i> 6 วัน 5 คืน</span>
+                <span><i class="fas fa-plane"></i> รวมตั๋ว</span>
+                <span><i class="fas fa-utensils"></i> รวมอาหาร</span>
+              </div>
+              <div class="tour-card-rating">
+                <div class="stars">★★★★★</div>
+                <span class="rating-num">4.9</span>
+                <span class="rating-count">(248 รีวิว)</span>
+              </div>
+              <div class="tour-card-footer">
+                <div class="tour-price">
+                  <span class="from">เริ่มต้นเพียง</span>
+                  <span class="amount">฿19,900</span>
+                  <span class="per">/คน</span>
+                </div>
+                <a href="tour-detail.html" class="btn btn-primary btn-sm">ดูรายละเอียด</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="animate-on-scroll" data-category="china">
+          <div class="tour-card">
+            <div class="tour-card-img">
+              <img src="https://images.unsplash.com/photo-1538428494232-9c0d8a3ab403?w=600&q=80" alt="เซี่ยงไฮ้" loading="lazy">
+              <span class="tour-card-badge new">✨ NEW</span>
+              <button class="tour-card-wishlist" aria-label="wishlist"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="tour-card-body">
+              <div class="tour-card-location"><i class="fas fa-map-marker-alt"></i> เซี่ยงไฮ้, จีน</div>
+              <h3 class="tour-card-title">เซี่ยงไฮ้ ซูโจว หังโจว เมืองโบราณสุดงดงาม 5 วัน 4 คืน</h3>
+              <div class="tour-card-meta">
+                <span><i class="fas fa-clock"></i> 5 วัน 4 คืน</span>
+                <span><i class="fas fa-plane"></i> รวมตั๋ว</span>
+                <span><i class="fas fa-utensils"></i> รวมอาหาร</span>
+              </div>
+              <div class="tour-card-rating">
+                <div class="stars">★★★★★</div>
+                <span class="rating-num">4.8</span>
+                <span class="rating-count">(186 รีวิว)</span>
+              </div>
+              <div class="tour-card-footer">
+                <div class="tour-price">
+                  <span class="from">เริ่มต้นเพียง</span>
+                  <span class="amount">฿17,500</span>
+                  <span class="per">/คน</span>
+                </div>
+                <a href="tour-detail.html" class="btn btn-primary btn-sm">ดูรายละเอียด</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="animate-on-scroll" data-category="china">
+          <div class="tour-card">
+            <div class="tour-card-img">
+              <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="จางเจียเจี้ย" loading="lazy">
+              <span class="tour-card-badge sale">💥 SALE</span>
+              <button class="tour-card-wishlist" aria-label="wishlist"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="tour-card-body">
+              <div class="tour-card-location"><i class="fas fa-map-marker-alt"></i> จางเจียเจี้ย, จีน</div>
+              <h3 class="tour-card-title">จางเจียเจี้ย เขาอวตาร สะพานแก้ว ตื่นตาตื่นใจ 6 วัน 5 คืน</h3>
+              <div class="tour-card-meta">
+                <span><i class="fas fa-clock"></i> 6 วัน 5 คืน</span>
+                <span><i class="fas fa-plane"></i> รวมตั๋ว</span>
+                <span><i class="fas fa-utensils"></i> รวมอาหาร</span>
+              </div>
+              <div class="tour-card-rating">
+                <div class="stars">★★★★★</div>
+                <span class="rating-num">4.9</span>
+                <span class="rating-count">(312 รีวิว)</span>
+              </div>
+              <div class="tour-card-footer">
+                <div class="tour-price">
+                  <span class="from">เริ่มต้นเพียง</span>
+                  <span class="amount">฿22,900</span>
+                  <span class="per">/คน</span>
+                </div>
+                <a href="tour-detail.html" class="btn btn-primary btn-sm">ดูรายละเอียด</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="animate-on-scroll" data-category="asia">
+          <div class="tour-card">
+            <div class="tour-card-img">
+              <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=600&q=80" alt="ญี่ปุ่น" loading="lazy">
+              <span class="tour-card-badge hot">🔥 HOT</span>
+              <button class="tour-card-wishlist" aria-label="wishlist"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="tour-card-body">
+              <div class="tour-card-location"><i class="fas fa-map-marker-alt"></i> โตเกียว, ญี่ปุ่น</div>
+              <h3 class="tour-card-title">โตเกียว ฟูจิ นิกโก้ ซากุระบาน ฤดูใบไม้ผลิ 7 วัน 5 คืน</h3>
+              <div class="tour-card-meta">
+                <span><i class="fas fa-clock"></i> 7 วัน 5 คืน</span>
+                <span><i class="fas fa-plane"></i> รวมตั๋ว</span>
+                <span><i class="fas fa-utensils"></i> รวมอาหาร</span>
+              </div>
+              <div class="tour-card-rating">
+                <div class="stars">★★★★★</div>
+                <span class="rating-num">5.0</span>
+                <span class="rating-count">(421 รีวิว)</span>
+              </div>
+              <div class="tour-card-footer">
+                <div class="tour-price">
+                  <span class="from">เริ่มต้นเพียง</span>
+                  <span class="amount">฿38,900</span>
+                  <span class="per">/คน</span>
+                </div>
+                <a href="tour-detail.html" class="btn btn-primary btn-sm">ดูรายละเอียด</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="animate-on-scroll" data-category="china">
+          <div class="tour-card">
+            <div class="tour-card-img">
+              <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=600&q=80" alt="กุ้ยหลิน" loading="lazy">
+              <span class="tour-card-badge new">✨ NEW</span>
+              <button class="tour-card-wishlist" aria-label="wishlist"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="tour-card-body">
+              <div class="tour-card-location"><i class="fas fa-map-marker-alt"></i> กุ้ยหลิน, จีน</div>
+              <h3 class="tour-card-title">กุ้ยหลิน หยางซั่ว ล่องแพ แม่น้ำหลี่เจียง วิวสวรรค์ 5 วัน 4 คืน</h3>
+              <div class="tour-card-meta">
+                <span><i class="fas fa-clock"></i> 5 วัน 4 คืน</span>
+                <span><i class="fas fa-plane"></i> รวมตั๋ว</span>
+                <span><i class="fas fa-utensils"></i> รวมอาหาร</span>
+              </div>
+              <div class="tour-card-rating">
+                <div class="stars">★★★★☆</div>
+                <span class="rating-num">4.7</span>
+                <span class="rating-count">(154 รีวิว)</span>
+              </div>
+              <div class="tour-card-footer">
+                <div class="tour-price">
+                  <span class="from">เริ่มต้นเพียง</span>
+                  <span class="amount">฿16,900</span>
+                  <span class="per">/คน</span>
+                </div>
+                <a href="tour-detail.html" class="btn btn-primary btn-sm">ดูรายละเอียด</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="animate-on-scroll" data-category="asia">
+          <div class="tour-card">
+            <div class="tour-card-img">
+              <img src="https://images.unsplash.com/photo-1539650116574-8efeb43e2750?w=600&q=80" alt="เกาหลี" loading="lazy">
+              <span class="tour-card-badge sale">💥 SALE</span>
+              <button class="tour-card-wishlist" aria-label="wishlist"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="tour-card-body">
+              <div class="tour-card-location"><i class="fas fa-map-marker-alt"></i> โซล, เกาหลีใต้</div>
+              <h3 class="tour-card-title">โซล บูซาน เกียงจู ใบไม้เปลี่ยนสี ฤดูใบไม้ร่วง 5 วัน 3 คืน</h3>
+              <div class="tour-card-meta">
+                <span><i class="fas fa-clock"></i> 5 วัน 3 คืน</span>
+                <span><i class="fas fa-plane"></i> รวมตั๋ว</span>
+                <span><i class="fas fa-utensils"></i> รวมอาหาร</span>
+              </div>
+              <div class="tour-card-rating">
+                <div class="stars">★★★★★</div>
+                <span class="rating-num">4.8</span>
+                <span class="rating-count">(293 รีวิว)</span>
+              </div>
+              <div class="tour-card-footer">
+                <div class="tour-price">
+                  <span class="from">เริ่มต้นเพียง</span>
+                  <span class="amount">฿24,500</span>
+                  <span class="per">/คน</span>
+                </div>
+                <a href="tour-detail.html" class="btn btn-primary btn-sm">ดูรายละเอียด</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="text-center" style="margin-top:3rem">
+        <a href="packages.html" class="btn btn-outline btn-lg">
+          <i class="fas fa-th-large"></i> ดูแพ็กเกจทั้งหมด
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       DESTINATIONS
+       ============================================================ -->
+  <section class="section section-light">
+    <div class="container">
+      <div class="section-header">
+        <span class="label">จุดหมายยอดนิยม</span>
+        <h2 class="section-title">สำรวจจุดหมายในฝัน</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">ค้นพบสถานที่ท่องเที่ยวที่สวยงามทั่วโลกกับ NP Travel</p>
+      </div>
+      <div class="dest-grid">
+        <div class="dest-card large animate-on-scroll">
+          <img src="https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=800&q=80" alt="จีน">
+          <div class="dest-overlay">
+            <div class="dest-name">🇨🇳 ประเทศจีน</div>
+            <div class="dest-count">48 แพ็กเกจ</div>
+          </div>
+        </div>
+        <div class="dest-card animate-on-scroll">
+          <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=600&q=80" alt="ญี่ปุ่น">
+          <div class="dest-overlay">
+            <div class="dest-name">🇯🇵 ญี่ปุ่น</div>
+            <div class="dest-count">32 แพ็กเกจ</div>
+          </div>
+        </div>
+        <div class="dest-card animate-on-scroll">
+          <img src="https://images.unsplash.com/photo-1539650116574-8efeb43e2750?w=600&q=80" alt="เกาหลี">
+          <div class="dest-overlay">
+            <div class="dest-name">🇰🇷 เกาหลีใต้</div>
+            <div class="dest-count">24 แพ็กเกจ</div>
+          </div>
+        </div>
+        <div class="dest-card animate-on-scroll">
+          <img src="https://images.unsplash.com/photo-1555400038-63f5ba517a47?w=600&q=80" alt="ยุโรป">
+          <div class="dest-overlay">
+            <div class="dest-name">🌍 ยุโรป</div>
+            <div class="dest-count">18 แพ็กเกจ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PROMO BANNER
+       ============================================================ -->
+  <section class="section">
+    <div class="container">
+      <div class="promo-banner animate-on-scroll">
+        <span class="promo-discount">🎉 โปรโมชั่นพิเศษ ลดสูงสุด 30%</span>
+        <h2>จองวันนี้ ประหยัดทันที!</h2>
+        <p>สำรองที่นั่งล่วงหน้า 30 วัน รับส่วนลดพิเศษ + ฟรีประกันการเดินทาง<br>
+        สำหรับทัวร์ที่เดินทางเดือนมิถุนายน - สิงหาคม 2026</p>
+        <a href="packages.html" class="btn btn-gold btn-lg">
+          <i class="fas fa-bolt"></i> จองโปรโมชั่นนี้
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TESTIMONIALS
+       ============================================================ -->
+  <section class="section section-light">
+    <div class="container">
+      <div class="section-header">
+        <span class="label">รีวิวจากลูกค้า</span>
+        <h2 class="section-title">เสียงจากลูกค้าของเรา</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">ลูกค้ากว่า 5,000+ ท่านไว้วางใจเลือกเดินทางกับ NP Travel</p>
+      </div>
+      <div class="grid-3">
+        <div class="testimonial-card animate-on-scroll">
+          <div class="stars" style="margin-bottom:1rem">★★★★★</div>
+          <p class="testimonial-text">
+            ประทับใจมากๆ ค่ะ ไกด์ดูแลดีมาก โปรแกรมทัวร์ครบ ที่พักสะอาด อาหารอร่อย คุ้มค่ามากเลยค่ะ จะกลับมาจองอีกแน่นอน!
+          </p>
+          <div class="testimonial-author">
+            <img src="https://i.pravatar.cc/48?img=1" alt="นภาพร">
+            <div>
+              <div class="author-name">นภาพร สุขสวัสดิ์</div>
+              <div class="author-trip">ทัวร์ปักกิ่ง 6 วัน • มีนาคม 2026</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card animate-on-scroll">
+          <div class="stars" style="margin-bottom:1rem">★★★★★</div>
+          <p class="testimonial-text">
+            ครั้งแรกที่ไปจีน กังวลมาก แต่ NP Travel จัดการได้ดีมาก มีทุกอย่างพร้อม ไม่ต้องกังวลอะไรเลย สุดยอดจริงๆ ครับ!
+          </p>
+          <div class="testimonial-author">
+            <img src="https://i.pravatar.cc/48?img=8" alt="วิชาญ">
+            <div>
+              <div class="author-name">วิชาญ ประสิทธิ์ดี</div>
+              <div class="author-trip">ทัวร์จางเจียเจี้ย 6 วัน • กุมภาพันธ์ 2026</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card animate-on-scroll">
+          <div class="stars" style="margin-bottom:1rem">★★★★★</div>
+          <p class="testimonial-text">
+            พาครอบครัว 8 คนไปญี่ปุ่น ทุกอย่างราบรื่นมากค่ะ ทีมงาน NP Travel ใส่ใจทุกรายละเอียด ขอบคุณมากๆ นะคะ
+          </p>
+          <div class="testimonial-author">
+            <img src="https://i.pravatar.cc/48?img=5" alt="รัตนา">
+            <div>
+              <div class="author-name">รัตนา พัฒนาการ</div>
+              <div class="author-trip">ทัวร์ญี่ปุ่น 7 วัน • มกราคม 2026</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PARTNERS / AIRLINES
+       ============================================================ -->
+  <section class="section" style="padding:50px 0;background:var(--white)">
+    <div class="container">
+      <p class="text-center" style="color:var(--gray-500);font-size:0.85rem;margin-bottom:1.5rem;text-transform:uppercase;letter-spacing:2px;font-family:var(--font-en)">
+        Trusted Partners & Airlines
+      </p>
+      <div style="display:flex;align-items:center;justify-content:center;gap:3rem;flex-wrap:wrap;opacity:0.5;filter:grayscale(1)">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Air_China_logo.svg/200px-Air_China_logo.svg.png" alt="Air China" style="height:32px;object-fit:contain">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/China_Southern_Airlines_logo.svg/200px-China_Southern_Airlines_logo.svg.png" alt="China Southern" style="height:32px;object-fit:contain">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Thai_Airways_International_Logo.svg/200px-Thai_Airways_International_Logo.svg.png" alt="Thai Airways" style="height:32px;object-fit:contain">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/ANA_logo_old.svg/200px-ANA_logo_old.svg.png" alt="ANA" style="height:32px;object-fit:contain">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Korean_Air_wordmark.svg/200px-Korean_Air_wordmark.svg.png" alt="Korean Air" style="height:32px;object-fit:contain">
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <!-- Brand -->
+        <div class="footer-brand">
+          <div class="navbar-logo" style="margin-bottom:1rem">
+            <div class="logo-icon"><span>NP</span></div>
+            <div class="logo-text-wrap">
+              <span class="logo-text-main">NP Travel</span>
+              <span class="logo-text-sub">Tour by Napapat</span>
+            </div>
+          </div>
+          <p class="footer-tagline">
+            บริษัทจัดนำเที่ยวมืออาชีพ ด้วยประสบการณ์กว่า 15 ปี
+            เราพร้อมพาคุณสำรวจโลกอย่างสะดวก ปลอดภัย และคุ้มค่า
+          </p>
+          <div class="footer-social">
+            <a href="#" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-btn" aria-label="Line"><i class="fab fa-line"></i></a>
+            <a href="#" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-btn" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+            <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <!-- Links -->
+        <div class="footer-col">
+          <h4>ลิงก์ด่วน</h4>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="fas fa-chevron-right"></i> หน้าแรก</a></li>
+            <li><a href="packages.html"><i class="fas fa-chevron-right"></i> แพ็กเกจทัวร์</a></li>
+            <li><a href="tour-detail.html"><i class="fas fa-chevron-right"></i> ไฮไลท์ทัวร์</a></li>
+            <li><a href="booking.html"><i class="fas fa-chevron-right"></i> จองทัวร์</a></li>
+            <li><a href="contact.html"><i class="fas fa-chevron-right"></i> ติดต่อเรา</a></li>
+          </ul>
+        </div>
+        <!-- Tours -->
+        <div class="footer-col">
+          <h4>ทัวร์ยอดนิยม</h4>
+          <ul class="footer-links">
+            <li><a href="packages.html"><i class="fas fa-chevron-right"></i> ทัวร์จีน</a></li>
+            <li><a href="packages.html"><i class="fas fa-chevron-right"></i> ทัวร์ญี่ปุ่น</a></li>
+            <li><a href="packages.html"><i class="fas fa-chevron-right"></i> ทัวร์เกาหลี</a></li>
+            <li><a href="packages.html"><i class="fas fa-chevron-right"></i> ทัวร์ยุโรป</a></li>
+            <li><a href="packages.html"><i class="fas fa-chevron-right"></i> ทัวร์ทะเล</a></li>
+          </ul>
+        </div>
+        <!-- Contact -->
+        <div class="footer-col">
+          <h4>ติดต่อเรา</h4>
+          <ul class="footer-contact">
+            <li><i class="fas fa-map-marker-alt"></i> <span>123 ถนนสุขุมวิท แขวงคลองเตย กรุงเทพฯ 10110</span></li>
+            <li><i class="fas fa-phone"></i> <span>02-xxx-xxxx<br>096-xxx-xxxx</span></li>
+            <li><i class="fas fa-envelope"></i> <span>info@nptravel.co.th</span></li>
+            <li><i class="fab fa-line"></i> <span>@nptravel</span></li>
+          </ul>
+          <div class="footer-newsletter">
+            <p style="font-size:0.82rem;color:rgba(255,255,255,0.6);margin-bottom:0.75rem">สมัครรับข่าวสารโปรโมชั่น</p>
+            <div class="newsletter-input-wrap">
+              <input type="email" placeholder="อีเมลของคุณ">
+              <button>สมัคร</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 NP Travel - Tour by Napapat. สงวนลิขสิทธิ์ทุกประการ</p>
+        <div class="footer-bottom-links">
+          <a href="#">นโยบายความเป็นส่วนตัว</a>
+          <a href="#">เงื่อนไขการใช้งาน</a>
+          <a href="#">แผนผังเว็บไซต์</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox">
+    <button class="lightbox-close"><i class="fas fa-times"></i></button>
+    <button class="lightbox-nav lightbox-prev"><i class="fas fa-chevron-left"></i></button>
+    <img class="lightbox-img" src="" alt="gallery">
+    <button class="lightbox-nav lightbox-next"><i class="fas fa-chevron-right"></i></button>
+  </div>
+
+  <!-- Scroll to Top -->
+  <button class="scroll-top" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

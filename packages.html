@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แพ็กเกจทัวร์ | NP Travel - Tour by Napapat</title>
+  <meta name="description" content="แพ็กเกจทัวร์หลากหลาย ทัวร์จีน ทัวร์ญี่ปุ่น ทัวร์เกาหลี และทั่วโลก ราคาพิเศษจาก NP Travel">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar scrolled" id="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-logo">
+        <div class="logo-icon"><span>NP</span></div>
+        <div class="logo-text-wrap">
+          <span class="logo-text-main">NP Travel</span>
+          <span class="logo-text-sub">Tour by Napapat</span>
+        </div>
+      </a>
+      <ul class="navbar-links">
+        <li><a href="index.html">หน้าแรก</a></li>
+        <li><a href="packages.html" class="active">แพ็กเกจทัวร์</a></li>
+        <li><a href="tour-detail.html">ไฮไลท์ทัวร์</a></li>
+        <li><a href="booking.html">จองทัวร์</a></li>
+        <li><a href="contact.html">ติดต่อเรา</a></li>
+      </ul>
+      <div class="navbar-actions">
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="th">TH</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <a href="booking.html" class="navbar-book-btn"><i class="fas fa-calendar-check"></i> จองเลย</a>
+        <button class="hamburger"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="container page-header-content">
+      <h1>แพ็กเกจทัวร์ทั้งหมด</h1>
+      <div class="breadcrumb">
+        <a href="index.html">หน้าแรก</a>
+        <i class="fas fa-chevron-right"></i>
+        <span>แพ็กเกจทัวร์</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <section class="section">
+    <div class="container">
+
+      <!-- SEARCH BAR -->
+      <div class="filter-bar animate-on-scroll" style="margin-bottom:1.5rem">
+        <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
+          <div style="flex:1;min-width:250px;position:relative">
+            <i class="fas fa-search" style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--gray-500)"></i>
+            <input type="text" id="pkg-search" placeholder="ค้นหาทัวร์... เช่น ปักกิ่ง, จางเจียเจี้ย"
+              style="width:100%;padding:0.75rem 1rem 0.75rem 2.8rem;border:1.5px solid var(--gray-300);border-radius:var(--radius-sm);font-size:0.95rem;font-family:var(--font-th);transition:var(--transition)">
+          </div>
+          <div style="display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap">
+            <div class="field-group" style="min-width:160px">
+              <select class="filter-select">
+                <option value="">📅 วันเดินทาง</option>
+                <option>เมษายน 2026</option>
+                <option>พฤษภาคม 2026</option>
+                <option>มิถุนายน 2026</option>
+                <option>กรกฎาคม 2026</option>
+                <option>สิงหาคม 2026</option>
+              </select>
+            </div>
+            <div class="field-group" style="min-width:140px">
+              <select class="filter-select" onchange="filterTours(this.value, 'duration')">
+                <option value="">⏱️ ระยะเวลา</option>
+                <option value="3-5">3-5 วัน</option>
+                <option value="6-8">6-8 วัน</option>
+                <option value="9+">9 วัน ขึ้นไป</option>
+              </select>
+            </div>
+            <div class="field-group" style="min-width:140px">
+              <select class="filter-select" onchange="filterTours(this.value, 'price')">
+                <option value="">💰 ราคา</option>
+                <option value="0-20000">ต่ำกว่า ฿20,000</option>
+                <option value="20000-30000">฿20,000 - ฿30,000</option>
+                <option value="30000+">มากกว่า ฿30,000</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FILTER CHIPS -->
+      <div class="filter-bar animate-on-scroll">
+        <div class="filter-row">
+          <span class="filter-label"><i class="fas fa-filter" style="color:var(--red)"></i> หมวดหมู่:</span>
+          <div class="filter-chips">
+            <button class="chip active" data-filter="all">🌏 ทั้งหมด</button>
+            <button class="chip" data-filter="china">🇨🇳 ทัวร์จีน</button>
+            <button class="chip" data-filter="asia">🌏 ทัวร์เอเชีย</button>
+            <button class="chip" data-filter="japan">🇯🇵 ญี่ปุ่น</button>
+            <button class="chip" data-filter="korea">🇰🇷 เกาหลี</button>
+            <button class="chip" data-filter="europe">🌍 ยุโรป</button>
+            <button class="chip" data-filter="beach">🏖️ ทะเล</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.5rem;margin-left:auto">
+            <span style="font-size:0.82rem;color:var(--gray-600)">เรียงตาม:</span>
+            <select class="filter-select">
+              <option value="popular">ยอดนิยม</option>
+              <option value="price-low">ราคา: ต่ำ-สูง</option>
+              <option value="price-high">ราคา: สูง-ต่ำ</option>
+              <option value="rating">คะแนนรีวิว</option>
+              <option value="newest">ใหม่ล่าสุด</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- RESULTS COUNT -->
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem">
+        <p style="font-size:0.9rem;color:var(--gray-600)">
+          แสดง <strong style="color:var(--red)">12</strong> จาก <strong>120+</strong> แพ็กเกจ
+        </p>
+        <div style="display:flex;gap:0.5rem">
+          <button onclick="setView('grid')" id="view-grid"
+            style="padding:0.4rem 0.8rem;border:1.5px solid var(--red);border-radius:8px;background:var(--red);color:white;cursor:pointer">
+            <i class="fas fa-th-large"></i>
+          </button>
+          <button onclick="setView('list')" id="view-list"
+            style="padding:0.4rem 0.8rem;border:1.5px solid var(--gray-300);border-radius:8px;background:white;color:var(--gray-600);cursor:pointer">
+            <i class="fas fa-list"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- TOUR GRID -->
+      <div class="packages-grid" id="packages-grid">
+
+        <!-- China Tours -->
+        <div class="animate-on-scroll" data-category="china">
+          <div class="tour-card">
+            <div class="tour-card-img">
+              <img src="https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=600&q=80" alt="ปักกิ่ง" loading="lazy">
+              <span class="tour-card-badge hot">🔥 HOT</span>
+              <button class="tour-card-wishlist"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="tour-card-body">
+              <div class="tour-card-location"><i class="fas fa-map-marker-alt"></i> ปักกิ่ง, จีน</div>
+              <h3 class="tour-card-title">ปักกิ่ง กำแพงเมืองจีน พระราชวังต้องห้าม จัตุรัสเทียนอันเหมิน 6 วัน 5 คืน</h3>
+              <div class="tour-card-meta">
+                <span><i class="fas fa-clock"></i> 6 วัน 5 คืน</span>
+                <span><i class="fas fa-plane"></i> Air China</span>
+              </div>
+              <div class="tour-card-rating">
+                <div class="stars">★★★★★</div>
+                <span class="rating-num">4.9</span>
+                <span class="rating-count">(248)</span>
+              </div>
+              <div class="tour-card-footer">
+                <div class="tour-price">
+                  <span class="from">เริ่มต้น</span>
+                  <span class="amount">฿19,900</span>
+                </div>
+                <a href="tour-detail.html" class="btn btn-primary btn-sm">จอง</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="animate-on-scroll" data-category="china">
+          <div class="tour-card">
+            <div class="tour-card-img">
+              <img src="https://images.unsplash.com/photo-1538428494232-9c0d8a3ab403?w=600&q=80" alt="เซี่ยงไฮ้" loading="lazy">
+              <span class="tour-card-badge new">✨ NEW</span>
+              <button class="tour-card-wishlist"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="tour-card-body">
+              <div class="tour-card-location"><i class="fas fa-map-marker-alt"></i> เซี่ยงไฮ้, จีน</div>
+              <h3 class="tour-card-title">เซี่ยงไฮ้ ซูโจว หังโจว เมืองโบราณสุดงดงาม 5 วัน 4 คืน</h3>
+              <div class="tour-card-meta">
+                <span><i class="fas fa-clock"></i> 5 วัน 4 คืน</span>
+                <span><i class="fas fa-plane"></i> Thai Airways</span>
+              </div>
+              <div class="tour-card-rating">
+                <div class="stars">★★★★★</div>
+                <span class="rating-num">4.8</span>
+                <span class="rating-count">(186)</span>
+              </div>
+              <div class="tour-card-footer">
+                <div class="tour-price">
+                  <span class="from">เริ่มต้น</span>
+                  <span class="amount">฿17,500</span>
+                </div>
+                <a href="tour-detail.html" class="btn btn-primary btn-sm">จอง</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="animate-on-scroll" data-category="china">
+          <div class="tour-card">
+            <div class="tour-card-img">
+              <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="จางเจียเจี้ย" loading="lazy">
+              <span class="tour-card-badge sale">💥 SALE</span>
+              <button class="tour-card-wishlist"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="tour-card-body">
+              <div class="tour-card-location"><i class="fas fa-map-marker-alt"></i> จางเจียเจี้ย, จีน</div>
+              <h3 class="tour-card-title">จางเจียเจี้ย เขาอวตาร สะพานแก้ว หุบเขาสวรรค์ 6 วัน 5 คืน</h3>
+              <div class="tour-card-meta">
+                <span><i class="fas fa-clock"></i> 6 วัน 5 คืน</span>
+                <span><i class="fas fa-plane"></i> China Southern</span>
+              </div>
+              <div class="tour-card-rating">
+                <div class="stars">★★★★★</div>
+                <span class="rating-num">4.9</span>
+                <span class="rating-count">(312)</span>
+              </div>
+              <div class="tour-card-footer">
+                <div class="tour-price">
+                  <span class="from">เริ่มต้น</span>
+                  <span class="amount">฿22,900</span>
+                </div>
+                <a href="tour-detail.html" class="btn btn-primary btn-sm">จอง</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Japan -->
+        <div class="animate-on-scroll" data-category="japan asia">
+          <div class="tour-card">
+            <div class="tour-card-img">
+              <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=600&q=80" alt="ญี่ปุ่น" loading="lazy">
+              <span class="tour-card-badge hot">🔥 HOT</span>
+              <button class="tour-card-wishlist"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="tour-card-body">
+              <div class="tour-card-location"><i class="fas fa-map-marker-alt"></i> โตเกียว, ญี่ปุ่น</div>
+              <h3 class="tour-card-title">โตเกียว ฟูจิ นิกโก้ ซากุระบาน ฤดูใบไม้ผลิ 7 วัน 5 คืน</h3>
+              <div class="tour-card-meta">
+                <span><i class="fas fa-clock"></i> 7 วัน 5 คืน</span>
+                <span><i class="fas fa-plane"></i> ANA</span>
+              </div>
+              <div class="tour-card-rating">
+                <div class="stars">★★★★★</div>
+                <span class="rating-num">5.0</span>
+                <span class="rating-count">(421)</span>
+              </div>
+              <div class="tour-card-footer">
+                <div class="tour-price">
+                  <span class="from">เริ่มต้น</span>
+                  <span class="amount">฿38,900</span>
+                </div>
+                <a href="tour-detail.html" class="btn btn-primary btn-sm">จอง</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Korea -->
+        <div class="animate-on-scroll" data-category="korea asia">
+          <div class="tour-card">
+            <div class="tour-card-img">
+              <img src="https://images.unsplash.com/photo-1539650116574-8efeb43e2750?w=600&q=80" alt="เกาหลี" loading="lazy">
+              <span class="tour-card-badge sale">💥 SALE</span>
+              <button class="tour-card-wishlist"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="tour-card-body">
+              <div class="tour-card-location"><i class="fas fa-map-marker-alt"></i> โซล, เกาหลีใต้</div>
+              <h3 class="tour-card-title">โซล บูซาน เกียงจู ใบไม้เปลี่ยนสี ฤดูใบไม้ร่วง 5 วัน 3 คืน</h3>
+              <div class="tour-card-meta">
+                <span><i class="fas fa-clock"></i> 5 วัน 3 คืน</span>
+                <span><i class="fas fa-plane"></i> Korean Air</span>
+              </div>
+              <div class="tour-card-rating">
+                <div class="stars">★★★★★</div>
+                <span class="rating-num">4.8</span>
+                <span class="rating-count">(293)</span>
+              </div>
+              <div class="tour-card-footer">
+                <div class="tour-price">
+                  <span class="from">เริ่มต้น</span>
+                  <span class="amount">฿24,500</span>
+                </div>
+                <a href="tour-detail.html" class="btn btn-primary btn-sm">จอง</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Guilin China -->
+        <div class="animate-on-scroll" data-category="china">
+          <div class="tour-card">
+            <div class="tour-card-img">
+              <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=600&q=80" alt="กุ้ยหลิน" loading="lazy">
+              <span class="tour-card-badge new">✨ NEW</span>
+              <button class="tour-card-wishlist"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="tour-card-body">
+              <div class="tour-card-location"><i class="fas fa-map-marker-alt"></i> กุ้ยหลิน, จีน</div>
+              <h3 class="tour-card-title">กุ้ยหลิน หยางซั่ว ล่องแพแม่น้ำหลี่เจียง วิวสวรรค์ 5 วัน 4 คืน</h3>
+              <div class="tour-card-meta">
+                <span><i class="fas fa-clock"></i> 5 วัน 4 คืน</span>
+                <span><i class="fas fa-plane"></i> Air China</span>
+              </div>
+              <div class="tour-card-rating">
+                <div class="stars">★★★★☆</div>
+                <span class="rating-num">4.7</span>
+                <span class="rating-count">(154)</span>
+              </div>
+              <div class="tour-card-footer">
+                <div class="tour-price">
+                  <span class="from">เริ่มต้น</span>
+                  <span class="amount">฿16,900</span>
+                </div>
+                <a href="tour-detail.html" class="btn btn-primary btn-sm">จอง</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Europe -->
+        <div class="animate-on-scroll" data-category="europe">
+          <div class="tour-card">
+            <div class="tour-card-img">
+              <img src="https://images.unsplash.com/photo-1555400038-63f5ba517a47?w=600&q=80" alt="ยุโรป" loading="lazy">
+              <span class="tour-card-badge hot">🔥 HOT</span>
+              <button class="tour-card-wishlist"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="tour-card-body">
+              <div class="tour-card-location"><i class="fas fa-map-marker-alt"></i> ฝรั่งเศส-สวิตเซอร์แลนด์</div>
+              <h3 class="tour-card-title">ยุโรปตะวันตก ปารีส เจนีวา อินเทอร์ลาเก้น 10 วัน 7 คืน</h3>
+              <div class="tour-card-meta">
+                <span><i class="fas fa-clock"></i> 10 วัน 7 คืน</span>
+                <span><i class="fas fa-plane"></i> Thai Airways</span>
+              </div>
+              <div class="tour-card-rating">
+                <div class="stars">★★★★★</div>
+                <span class="rating-num">4.9</span>
+                <span class="rating-count">(89)</span>
+              </div>
+              <div class="tour-card-footer">
+                <div class="tour-price">
+                  <span class="from">เริ่มต้น</span>
+                  <span class="amount">฿85,000</span>
+                </div>
+                <a href="tour-detail.html" class="btn btn-primary btn-sm">จอง</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Beach -->
+        <div class="animate-on-scroll" data-category="beach">
+          <div class="tour-card">
+            <div class="tour-card-img">
+              <img src="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=600&q=80" alt="มัลดีฟส์" loading="lazy">
+              <span class="tour-card-badge new">✨ NEW</span>
+              <button class="tour-card-wishlist"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="tour-card-body">
+              <div class="tour-card-location"><i class="fas fa-map-marker-alt"></i> มัลดีฟส์</div>
+              <h3 class="tour-card-title">มัลดีฟส์ วิลล่าน้ำสุดหรู บินตรง ดำน้ำสวรรค์ 5 วัน 4 คืน</h3>
+              <div class="tour-card-meta">
+                <span><i class="fas fa-clock"></i> 5 วัน 4 คืน</span>
+                <span><i class="fas fa-plane"></i> รวมตั๋ว</span>
+              </div>
+              <div class="tour-card-rating">
+                <div class="stars">★★★★★</div>
+                <span class="rating-num">5.0</span>
+                <span class="rating-count">(67)</span>
+              </div>
+              <div class="tour-card-footer">
+                <div class="tour-price">
+                  <span class="from">เริ่มต้น</span>
+                  <span class="amount">฿45,000</span>
+                </div>
+                <a href="tour-detail.html" class="btn btn-primary btn-sm">จอง</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chengdu -->
+        <div class="animate-on-scroll" data-category="china">
+          <div class="tour-card">
+            <div class="tour-card-img">
+              <img src="https://images.unsplash.com/photo-1568454537842-d933259bb258?w=600&q=80" alt="เฉิงตู" loading="lazy">
+              <span class="tour-card-badge">แพนด้า</span>
+              <button class="tour-card-wishlist"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="tour-card-body">
+              <div class="tour-card-location"><i class="fas fa-map-marker-alt"></i> เฉิงตู, จีน</div>
+              <h3 class="tour-card-title">เฉิงตู ฐานแพนด้า เล่อซาน ต้าจู๋ รูปสลักหิน 5 วัน 4 คืน</h3>
+              <div class="tour-card-meta">
+                <span><i class="fas fa-clock"></i> 5 วัน 4 คืน</span>
+                <span><i class="fas fa-plane"></i> China Southern</span>
+              </div>
+              <div class="tour-card-rating">
+                <div class="stars">★★★★☆</div>
+                <span class="rating-num">4.6</span>
+                <span class="rating-count">(123)</span>
+              </div>
+              <div class="tour-card-footer">
+                <div class="tour-price">
+                  <span class="from">เริ่มต้น</span>
+                  <span class="amount">฿18,500</span>
+                </div>
+                <a href="tour-detail.html" class="btn btn-primary btn-sm">จอง</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kyoto Japan -->
+        <div class="animate-on-scroll" data-category="japan asia">
+          <div class="tour-card">
+            <div class="tour-card-img">
+              <img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=600&q=80" alt="เกียวโต" loading="lazy">
+              <span class="tour-card-badge hot">🔥 HOT</span>
+              <button class="tour-card-wishlist"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="tour-card-body">
+              <div class="tour-card-location"><i class="fas fa-map-marker-alt"></i> เกียวโต-โอซาก้า, ญี่ปุ่น</div>
+              <h3 class="tour-card-title">เกียวโต โอซาก้า นารา โกเบ ซากุระ ใบไม้แดง 6 วัน 4 คืน</h3>
+              <div class="tour-card-meta">
+                <span><i class="fas fa-clock"></i> 6 วัน 4 คืน</span>
+                <span><i class="fas fa-plane"></i> Japan Airlines</span>
+              </div>
+              <div class="tour-card-rating">
+                <div class="stars">★★★★★</div>
+                <span class="rating-num">4.9</span>
+                <span class="rating-count">(198)</span>
+              </div>
+              <div class="tour-card-footer">
+                <div class="tour-price">
+                  <span class="from">เริ่มต้น</span>
+                  <span class="amount">฿35,500</span>
+                </div>
+                <a href="tour-detail.html" class="btn btn-primary btn-sm">จอง</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Yunnan China -->
+        <div class="animate-on-scroll" data-category="china">
+          <div class="tour-card">
+            <div class="tour-card-img">
+              <img src="https://images.unsplash.com/photo-1559181567-c3190100191e?w=600&q=80" alt="ยูนนาน" loading="lazy">
+              <span class="tour-card-badge sale">💥 SALE</span>
+              <button class="tour-card-wishlist"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="tour-card-body">
+              <div class="tour-card-location"><i class="fas fa-map-marker-alt"></i> ยูนนาน, จีน</div>
+              <h3 class="tour-card-title">ยูนนาน คุนหมิง ต้าหลี่ ลี่เจียง แชงกรี-ลา ดินแดนสวรรค์ 8 วัน 7 คืน</h3>
+              <div class="tour-card-meta">
+                <span><i class="fas fa-clock"></i> 8 วัน 7 คืน</span>
+                <span><i class="fas fa-plane"></i> Yunnan Airlines</span>
+              </div>
+              <div class="tour-card-rating">
+                <div class="stars">★★★★★</div>
+                <span class="rating-num">4.8</span>
+                <span class="rating-count">(167)</span>
+              </div>
+              <div class="tour-card-footer">
+                <div class="tour-price">
+                  <span class="from">เริ่มต้น</span>
+                  <span class="amount">฿28,900</span>
+                </div>
+                <a href="tour-detail.html" class="btn btn-primary btn-sm">จอง</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Jeju Korea -->
+        <div class="animate-on-scroll" data-category="korea asia">
+          <div class="tour-card">
+            <div class="tour-card-img">
+              <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=600&q=80" alt="เกาะเชจู" loading="lazy">
+              <span class="tour-card-badge new">✨ NEW</span>
+              <button class="tour-card-wishlist"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="tour-card-body">
+              <div class="tour-card-location"><i class="fas fa-map-marker-alt"></i> เกาะเชจู, เกาหลีใต้</div>
+              <h3 class="tour-card-title">เกาะเชจู ฮาวายแห่งเกาหลี ธรรมชาติสวยงาม 4 วัน 3 คืน</h3>
+              <div class="tour-card-meta">
+                <span><i class="fas fa-clock"></i> 4 วัน 3 คืน</span>
+                <span><i class="fas fa-plane"></i> Asiana Airlines</span>
+              </div>
+              <div class="tour-card-rating">
+                <div class="stars">★★★★☆</div>
+                <span class="rating-num">4.6</span>
+                <span class="rating-count">(88)</span>
+              </div>
+              <div class="tour-card-footer">
+                <div class="tour-price">
+                  <span class="from">เริ่มต้น</span>
+                  <span class="amount">฿18,900</span>
+                </div>
+                <a href="tour-detail.html" class="btn btn-primary btn-sm">จอง</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end packages-grid -->
+
+      <!-- LOAD MORE -->
+      <div class="text-center" style="margin-top:3rem">
+        <button class="btn btn-outline btn-lg" onclick="loadMore()">
+          <i class="fas fa-plus"></i> โหลดเพิ่มเติม
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="navbar-logo" style="margin-bottom:1rem">
+            <div class="logo-icon"><span>NP</span></div>
+            <div class="logo-text-wrap">
+              <span class="logo-text-main">NP Travel</span>
+              <span class="logo-text-sub">Tour by Napapat</span>
+            </div>
+          </div>
+          <p class="footer-tagline">บริษัทจัดนำเที่ยวมืออาชีพ ด้วยประสบการณ์กว่า 15 ปี</p>
+          <div class="footer-social">
+            <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-line"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>ลิงก์ด่วน</h4>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="fas fa-chevron-right"></i> หน้าแรก</a></li>
+            <li><a href="packages.html"><i class="fas fa-chevron-right"></i> แพ็กเกจทัวร์</a></li>
+            <li><a href="booking.html"><i class="fas fa-chevron-right"></i> จองทัวร์</a></li>
+            <li><a href="contact.html"><i class="fas fa-chevron-right"></i> ติดต่อเรา</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>หมวดทัวร์</h4>
+          <ul class="footer-links">
+            <li><a href="#"><i class="fas fa-chevron-right"></i> ทัวร์จีน</a></li>
+            <li><a href="#"><i class="fas fa-chevron-right"></i> ทัวร์ญี่ปุ่น</a></li>
+            <li><a href="#"><i class="fas fa-chevron-right"></i> ทัวร์เกาหลี</a></li>
+            <li><a href="#"><i class="fas fa-chevron-right"></i> ทัวร์ยุโรป</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>ติดต่อเรา</h4>
+          <ul class="footer-contact">
+            <li><i class="fas fa-phone"></i> <span>02-xxx-xxxx</span></li>
+            <li><i class="fas fa-envelope"></i> <span>info@nptravel.co.th</span></li>
+            <li><i class="fab fa-line"></i> <span>@nptravel</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 NP Travel - Tour by Napapat. สงวนลิขสิทธิ์ทุกประการ</p>
+        <div class="footer-bottom-links">
+          <a href="#">นโยบายความเป็นส่วนตัว</a>
+          <a href="#">เงื่อนไขการใช้งาน</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top"><i class="fas fa-arrow-up"></i></button>
+
+  <script src="js/main.js"></script>
+  <script>
+    function setView(type) {
+      const grid = document.getElementById('packages-grid');
+      const btnGrid = document.getElementById('view-grid');
+      const btnList = document.getElementById('view-list');
+      if (type === 'list') {
+        grid.style.gridTemplateColumns = '1fr';
+        btnList.style.background = 'var(--red)';
+        btnList.style.color = 'white';
+        btnList.style.borderColor = 'var(--red)';
+        btnGrid.style.background = 'white';
+        btnGrid.style.color = 'var(--gray-600)';
+        btnGrid.style.borderColor = 'var(--gray-300)';
+      } else {
+        grid.style.gridTemplateColumns = '';
+        btnGrid.style.background = 'var(--red)';
+        btnGrid.style.color = 'white';
+        btnGrid.style.borderColor = 'var(--red)';
+        btnList.style.background = 'white';
+        btnList.style.color = 'var(--gray-600)';
+        btnList.style.borderColor = 'var(--gray-300)';
+      }
+    }
+    function loadMore() {
+      window.showToast?.('📦 กำลังโหลดแพ็กเกจเพิ่มเติม...');
+    }
+    function filterTours(val, type) {
+      console.log('Filter:', type, val);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เข้าสู่ระบบ Admin | NP Travel</title>
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <div class="login-page">
+    <div class="login-card">
+
+      <!-- Logo -->
+      <div class="login-logo">
+        <div class="logo-box-lg">NP</div>
+        <h2>NP Travel Admin</h2>
+        <p>ระบบจัดการหลังบ้าน | Tour by Napapat</p>
+      </div>
+
+      <!-- Alert -->
+      <div id="alert-box" style="display:none"></div>
+
+      <!-- Form -->
+      <form id="login-form">
+        <div class="form-group">
+          <label class="form-label">
+            <i class="fas fa-envelope" style="color:var(--red)"></i>
+            อีเมล Admin <span class="req">*</span>
+          </label>
+          <input type="email" id="email" class="form-control"
+            placeholder="admin@nptravel.co.th" required autocomplete="email">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">
+            <i class="fas fa-lock" style="color:var(--red)"></i>
+            รหัสผ่าน <span class="req">*</span>
+          </label>
+          <div style="position:relative">
+            <input type="password" id="password" class="form-control"
+              placeholder="••••••••" required autocomplete="current-password"
+              style="padding-right:2.8rem">
+            <button type="button" onclick="togglePassword()"
+              style="position:absolute;right:0.8rem;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);cursor:pointer;font-size:0.9rem">
+              <i class="fas fa-eye" id="eye-icon"></i>
+            </button>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem">
+          <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.82rem;cursor:pointer">
+            <input type="checkbox" id="remember" style="accent-color:var(--red)">
+            <span style="color:var(--muted)">จดจำฉัน</span>
+          </label>
+          <a href="#" style="font-size:0.82rem;color:var(--red)">ลืมรหัสผ่าน?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg" id="login-btn"
+          style="width:100%;justify-content:center;border-radius:10px">
+          <i class="fas fa-sign-in-alt"></i>
+          เข้าสู่ระบบ
+        </button>
+      </form>
+
+      <div class="login-divider">ข้อมูลระบบ</div>
+
+      <div style="background:rgba(200,16,46,0.05);border:1px solid rgba(200,16,46,0.1);border-radius:10px;padding:1rem;font-size:0.78rem;color:var(--muted)">
+        <p style="margin-bottom:0.4rem"><i class="fas fa-info-circle" style="color:var(--red)"></i>
+          ระบบนี้สำหรับเจ้าหน้าที่และ Admin เท่านั้น</p>
+        <p><i class="fas fa-shield-halved" style="color:var(--red)"></i>
+          ข้อมูลทั้งหมดเข้ารหัสด้วย Firebase Security</p>
+      </div>
+
+      <p style="text-align:center;margin-top:1.5rem;font-size:0.78rem;color:var(--muted)">
+        © 2026 NP Travel · <a href="../index.html" style="color:var(--red)">กลับหน้าเว็บหลัก</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="admin-toast" id="toast-container"></div>
+
+  <script type="module">
+    import { auth } from '../firebase-config.js';
+    import {
+      signInWithEmailAndPassword,
+      onAuthStateChanged
+    } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js';
+
+    // ถ้า Login อยู่แล้ว → redirect ไป dashboard
+    onAuthStateChanged(auth, (user) => {
+      if (user) window.location.href = 'dashboard.html';
+    });
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn   = document.getElementById('login-btn');
+      const email = document.getElementById('email').value;
+      const pass  = document.getElementById('password').value;
+
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> กำลังเข้าสู่ระบบ...';
+      btn.disabled = true;
+
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        showToast('✅ เข้าสู่ระบบสำเร็จ!');
+        setTimeout(() => window.location.href = 'dashboard.html', 800);
+      } catch (err) {
+        const msg = {
+          'auth/user-not-found':  'ไม่พบบัญชีนี้ในระบบ',
+          'auth/wrong-password':  'รหัสผ่านไม่ถูกต้อง',
+          'auth/invalid-email':   'รูปแบบอีเมลไม่ถูกต้อง',
+          'auth/too-many-requests': 'ลองใหม่ภายหลัง (ล็อคชั่วคราว)',
+          'auth/invalid-credential': 'อีเมลหรือรหัสผ่านไม่ถูกต้อง'
+        };
+        showAlert(msg[err.code] || 'เกิดข้อผิดพลาด: ' + err.message, 'danger');
+        btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> เข้าสู่ระบบ';
+        btn.disabled = false;
+      }
+    });
+
+    function showAlert(msg, type) {
+      const box = document.getElementById('alert-box');
+      box.style.display = 'block';
+      box.innerHTML = `<div class="alert alert-${type}"><i class="fas fa-exclamation-circle"></i>${msg}</div>`;
+      setTimeout(() => box.style.display = 'none', 4000);
+    }
+
+    function showToast(msg) {
+      const c = document.getElementById('toast-container');
+      const t = document.createElement('div');
+      t.className = 'toast-item';
+      t.innerHTML = msg;
+      c.appendChild(t);
+      setTimeout(() => t.remove(), 3000);
+    }
+  </script>
+  <script>
+    function togglePassword() {
+      const input = document.getElementById('password');
+      const icon  = document.getElementById('eye-icon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.className = 'fas fa-eye-slash';
+      } else {
+        input.type = 'password';
+        icon.className = 'fas fa-eye';
+      }
+    }
+  </script>
+</body>
+</html>

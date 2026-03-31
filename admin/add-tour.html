@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เพิ่ม/แก้ไขทัวร์ | NP Travel Admin</title>
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<div class="admin-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <div class="logo-box">NP</div>
+        <div class="logo-info"><div class="name">NP Travel</div><div class="role">Admin Panel</div></div>
+      </div>
+      <div class="sidebar-admin-badge"><i class="fas fa-shield-halved"></i> Admin</div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">หลัก</div>
+      <a href="dashboard.html" class="nav-item"><i class="fas fa-chart-pie"></i> Dashboard</a>
+      <a href="tours.html" class="nav-item"><i class="fas fa-map-marked-alt"></i> จัดการทัวร์</a>
+      <a href="add-tour.html" class="nav-item active"><i class="fas fa-plus-circle"></i> เพิ่มทัวร์ใหม่</a>
+      <div class="nav-section-label">ระบบ</div>
+      <a href="../index.html" class="nav-item" target="_blank"><i class="fas fa-external-link-alt"></i> ดูหน้าเว็บ</a>
+      <a href="#" class="nav-item" id="logout-link"><i class="fas fa-sign-out-alt"></i> ออกจากระบบ</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="user-avatar" id="user-avatar">A</div>
+        <div>
+          <div class="user-name" id="user-name">Admin</div>
+          <div class="user-email" id="user-email">-</div>
+        </div>
+        <button class="logout-btn" id="logout-btn"><i class="fas fa-sign-out-alt"></i></button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="admin-main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="page-title" id="page-title">เพิ่มทัวร์ใหม่</h1>
+        <div class="breadcrumb">
+          <a href="dashboard.html"><i class="fas fa-home"></i></a>
+          <i class="fas fa-chevron-right"></i>
+          <a href="tours.html">จัดการทัวร์</a>
+          <i class="fas fa-chevron-right"></i>
+          <span id="breadcrumb-label">เพิ่มใหม่</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <a href="tours.html" class="btn btn-outline btn-sm"><i class="fas fa-arrow-left"></i> กลับ</a>
+        <button class="btn btn-primary btn-sm" onclick="document.getElementById('tour-form').requestSubmit()">
+          <i class="fas fa-save"></i> บันทึก
+        </button>
+      </div>
+    </header>
+
+    <main class="admin-content">
+      <div id="alert-area"></div>
+
+      <form id="tour-form">
+        <div class="grid-2" style="gap:1.5rem;align-items:start">
+
+          <!-- LEFT COLUMN -->
+          <div style="display:flex;flex-direction:column;gap:1.5rem">
+
+            <!-- ข้อมูลพื้นฐาน -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title"><i class="fas fa-info-circle"></i> ข้อมูลทัวร์</h3>
+              </div>
+              <div class="card-body">
+                <div class="form-group">
+                  <label class="form-label">ชื่อทัวร์ (ภาษาไทย) <span class="req">*</span></label>
+                  <input type="text" id="nameTh" class="form-control" placeholder="เช่น ปักกิ่ง กำแพงเมืองจีน 6 วัน 5 คืน" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">ชื่อทัวร์ (English)</label>
+                  <input type="text" id="nameEn" class="form-control" placeholder="e.g. Beijing Great Wall 6D5N">
+                </div>
+                <div class="grid-2">
+                  <div class="form-group">
+                    <label class="form-label">จุดหมาย <span class="req">*</span></label>
+                    <input type="text" id="destination" class="form-control" placeholder="เช่น ปักกิ่ง, จีน" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">หมวดหมู่ <span class="req">*</span></label>
+                    <select id="category" class="form-control" required>
+                      <option value="">เลือกหมวดหมู่</option>
+                      <option value="china">🇨🇳 ทัวร์จีน</option>
+                      <option value="japan">🇯🇵 ทัวร์ญี่ปุ่น</option>
+                      <option value="korea">🇰🇷 ทัวร์เกาหลี</option>
+                      <option value="europe">🌍 ทัวร์ยุโรป</option>
+                      <option value="beach">🏖️ ทัวร์ทะเล</option>
+                      <option value="asia">🌏 ทัวร์เอเชียอื่นๆ</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">ระยะเวลา <span class="req">*</span></label>
+                    <input type="text" id="duration" class="form-control" placeholder="เช่น 6 วัน 5 คืน" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">สายการบิน</label>
+                    <input type="text" id="airline" class="form-control" placeholder="เช่น Air China">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">ป้ายกำกับ (Badge)</label>
+                  <select id="badge" class="form-control">
+                    <option value="">ไม่มี</option>
+                    <option value="hot">🔥 HOT - ยอดนิยม</option>
+                    <option value="new">✨ NEW - ใหม่</option>
+                    <option value="sale">💥 SALE - ลดราคา</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">คำอธิบายสั้น</label>
+                  <textarea id="description" class="form-control" placeholder="บรรยายย่อเกี่ยวกับทัวร์..."></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- ราคา -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title"><i class="fas fa-tag"></i> ราคา</h3>
+              </div>
+              <div class="card-body">
+                <div class="grid-2">
+                  <div class="form-group">
+                    <label class="form-label">ราคาผู้ใหญ่ (฿) <span class="req">*</span></label>
+                    <input type="number" id="priceAdult" class="form-control" placeholder="19900" min="0" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">ราคาเด็ก (฿)</label>
+                    <input type="number" id="priceChild" class="form-control" placeholder="14900" min="0">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">ราคาพักเดี่ยวเพิ่ม (฿)</label>
+                    <input type="number" id="priceSingle" class="form-control" placeholder="5000" min="0">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">จำนวนขั้นต่ำ (คน)</label>
+                    <input type="number" id="minPax" class="form-control" placeholder="20" min="1">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- โปรแกรมทัวร์ -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title"><i class="fas fa-calendar-alt"></i> โปรแกรมทัวร์</h3>
+                <button type="button" class="btn btn-outline btn-sm" onclick="addDay()">
+                  <i class="fas fa-plus"></i> เพิ่มวัน
+                </button>
+              </div>
+              <div class="card-body">
+                <div id="itinerary-container">
+                  <div class="itinerary-day-form" data-day="1" style="border:1px solid var(--border);border-radius:10px;padding:1rem;margin-bottom:0.75rem">
+                    <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.75rem">
+                      <div style="width:32px;height:32px;background:var(--red);color:white;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.82rem;flex-shrink:0">D1</div>
+                      <input type="text" class="form-control day-title" placeholder="หัวข้อวันที่ 1 เช่น กรุงเทพฯ → ปักกิ่ง">
+                    </div>
+                    <textarea class="form-control day-desc" rows="2" placeholder="รายละเอียดโปรแกรมวันนี้..."></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- สิ่งที่รวม/ไม่รวม -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title"><i class="fas fa-check-circle"></i> รวม/ไม่รวมในราคา</h3>
+              </div>
+              <div class="card-body">
+                <div class="grid-2">
+                  <div class="form-group">
+                    <label class="form-label" style="color:var(--success)"><i class="fas fa-check"></i> รวมในราคา</label>
+                    <textarea id="included" class="form-control" rows="5" placeholder="ตั๋วเครื่องบินไป-กลับ&#10;ที่พัก 4 ดาว (5 คืน)&#10;อาหารทุกมื้อ&#10;ไกด์ภาษาไทย&#10;ประกันการเดินทาง"></textarea>
+                    <span class="form-hint">แต่ละบรรทัด = 1 รายการ</span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" style="color:var(--danger)"><i class="fas fa-times"></i> ไม่รวมในราคา</label>
+                    <textarea id="excluded" class="form-control" rows="5" placeholder="ค่าทิปไกด์&#10;ค่าวีซ่า&#10;ค่าใช้จ่ายส่วนตัว&#10;มินิบาร์ในห้องพัก"></textarea>
+                    <span class="form-hint">แต่ละบรรทัด = 1 รายการ</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- end LEFT -->
+
+          <!-- RIGHT COLUMN -->
+          <div style="display:flex;flex-direction:column;gap:1.5rem">
+
+            <!-- สถานะ -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title"><i class="fas fa-toggle-on"></i> การเผยแพร่</h3>
+              </div>
+              <div class="card-body">
+                <div class="toggle-wrap" style="margin-bottom:1rem">
+                  <label class="toggle">
+                    <input type="checkbox" id="status" checked>
+                    <span class="toggle-slider"></span>
+                  </label>
+                  <span class="toggle-label">เปิดรับการจอง (Active)</span>
+                </div>
+                <div class="alert alert-info" style="font-size:0.8rem">
+                  <i class="fas fa-info-circle"></i>
+                  ปิด = ซ่อนจากลูกค้า ยังแก้ไขได้
+                </div>
+              </div>
+            </div>
+
+            <!-- รูปภาพหลัก -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title"><i class="fas fa-image"></i> รูปภาพหลัก</h3>
+              </div>
+              <div class="card-body">
+                <div class="upload-area" id="img-drop" onclick="document.getElementById('img-file').click()">
+                  <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                  <p>คลิกหรือลากรูปมาวาง</p>
+                  <p><strong>JPG, PNG, WebP</strong> สูงสุด 5MB</p>
+                  <small>แนะนำ: 800×600px ขึ้นไป</small>
+                </div>
+                <input type="file" id="img-file" accept="image/*" style="display:none" onchange="previewImage(this)">
+                <div id="img-preview" style="display:none;margin-top:0.75rem">
+                  <img id="img-preview-el" src="" alt="preview"
+                    style="width:100%;height:160px;object-fit:cover;border-radius:10px">
+                  <button type="button" onclick="clearImage()" class="btn btn-danger btn-sm" style="margin-top:0.5rem;width:100%;justify-content:center">
+                    <i class="fas fa-times"></i> ลบรูป
+                  </button>
+                </div>
+                <div class="form-group" style="margin-top:0.75rem">
+                  <label class="form-label" style="font-size:0.75rem">หรือวาง URL รูปภาพ</label>
+                  <input type="url" id="imageUrl" class="form-control" placeholder="https://..." oninput="previewImageUrl(this.value)">
+                </div>
+                <div class="upload-progress" id="img-progress" style="display:none">
+                  <div class="upload-progress-bar" id="img-progress-bar" style="width:0%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PDF โปรแกรมทัวร์ -->
+            <div class="card" style="border:2px solid rgba(200,16,46,0.15)">
+              <div class="card-header" style="background:rgba(200,16,46,0.03)">
+                <h3 class="card-title"><i class="fas fa-file-pdf" style="color:var(--red)"></i> PDF โปรแกรมทัวร์</h3>
+                <span class="badge badge-new">ลูกค้าดาวน์โหลดได้</span>
+              </div>
+              <div class="card-body">
+                <div class="upload-area" id="pdf-drop" onclick="document.getElementById('pdf-file').click()">
+                  <div class="upload-icon" style="color:var(--red)"><i class="fas fa-file-pdf"></i></div>
+                  <p>คลิกหรือลากไฟล์ PDF มาวาง</p>
+                  <p><strong>PDF เท่านั้น</strong> สูงสุด 20MB</p>
+                  <small>ลูกค้าจะเห็นปุ่ม "ดาวน์โหลดโปรแกรม" บนหน้าทัวร์</small>
+                </div>
+                <input type="file" id="pdf-file" accept=".pdf" style="display:none" onchange="previewPDF(this)">
+                <div id="pdf-preview" style="display:none;margin-top:0.75rem">
+                  <div class="pdf-preview-box">
+                    <i class="fas fa-file-pdf pdf-icon"></i>
+                    <div class="pdf-info">
+                      <div class="pdf-name" id="pdf-name">-</div>
+                      <div class="pdf-size" id="pdf-size">-</div>
+                    </div>
+                    <button type="button" onclick="clearPDF()" class="btn btn-danger btn-sm btn-icon">
+                      <i class="fas fa-times"></i>
+                    </button>
+                  </div>
+                  <div class="upload-progress" id="pdf-progress" style="display:none">
+                    <div class="upload-progress-bar" id="pdf-progress-bar" style="width:0%"></div>
+                  </div>
+                </div>
+                <div class="form-group" style="margin-top:0.75rem">
+                  <label class="form-label" style="font-size:0.75rem">หรือวาง URL ไฟล์ PDF</label>
+                  <input type="url" id="pdfUrl" class="form-control" placeholder="https://...">
+                </div>
+              </div>
+            </div>
+
+            <!-- วันเดินทาง -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title"><i class="fas fa-calendar-check"></i> วันเดินทาง</h3>
+                <button type="button" class="btn btn-outline btn-sm" onclick="addDate()">
+                  <i class="fas fa-plus"></i> เพิ่มวัน
+                </button>
+              </div>
+              <div class="card-body">
+                <div id="dates-container">
+                  <div class="date-row" style="display:flex;gap:0.5rem;margin-bottom:0.5rem;align-items:center">
+                    <input type="date" class="form-control date-input" style="flex:1">
+                    <span style="font-size:0.8rem;color:var(--muted)">ถึง</span>
+                    <input type="date" class="form-control date-input" style="flex:1">
+                    <select class="form-control date-status" style="width:90px;flex-shrink:0">
+                      <option value="open">ว่าง</option>
+                      <option value="few">เหลือน้อย</option>
+                      <option value="full">เต็ม</option>
+                    </select>
+                    <button type="button" class="btn btn-icon btn-danger btn-sm" onclick="this.parentElement.remove()">
+                      <i class="fas fa-times"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- end RIGHT -->
+        </div><!-- end grid-2 -->
+
+        <!-- Submit -->
+        <div style="display:flex;justify-content:flex-end;gap:0.75rem;margin-top:1.5rem">
+          <a href="tours.html" class="btn btn-outline btn-lg">ยกเลิก</a>
+          <button type="submit" class="btn btn-primary btn-lg" id="submit-btn">
+            <i class="fas fa-save"></i> บันทึกทัวร์
+          </button>
+        </div>
+      </form>
+
+    </main>
+  </div>
+</div>
+
+<div class="admin-toast" id="toast-container"></div>
+
+<script type="module">
+  import { auth, db, storage } from '../firebase-config.js';
+  import { onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js';
+  import {
+    collection, addDoc, doc, getDoc, updateDoc, serverTimestamp
+  } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js';
+  import {
+    ref, uploadBytesResumable, getDownloadURL
+  } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-storage.js';
+
+  let editId    = null;
+  let imgFile   = null;
+  let pdfFile   = null;
+
+  // Check edit mode
+  const params = new URLSearchParams(location.search);
+  editId = params.get('id');
+  if (editId) {
+    document.getElementById('page-title').textContent      = 'แก้ไขทัวร์';
+    document.getElementById('breadcrumb-label').textContent = 'แก้ไข';
+  }
+
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) { window.location.href = 'login.html'; return; }
+    const name = user.displayName || user.email.split('@')[0];
+    document.getElementById('user-name').textContent  = name;
+    document.getElementById('user-email').textContent = user.email;
+    document.getElementById('user-avatar').textContent = name[0].toUpperCase();
+    if (editId) loadTourData(editId);
+  });
+
+  document.getElementById('logout-btn').onclick =
+  document.getElementById('logout-link').onclick = async () => {
+    await signOut(auth); window.location.href = 'login.html';
+  };
+
+  // Load existing tour for edit
+  async function loadTourData(id) {
+    try {
+      const snap = await getDoc(doc(db, 'tours', id));
+      if (!snap.exists()) return;
+      const d = snap.data();
+      document.getElementById('nameTh').value      = d.nameTh || '';
+      document.getElementById('nameEn').value       = d.nameEn || '';
+      document.getElementById('destination').value  = d.destination || '';
+      document.getElementById('category').value     = d.category || '';
+      document.getElementById('duration').value     = d.duration || '';
+      document.getElementById('airline').value      = d.airline || '';
+      document.getElementById('badge').value        = d.badge || '';
+      document.getElementById('description').value  = d.description || '';
+      document.getElementById('priceAdult').value   = d.priceAdult || '';
+      document.getElementById('priceChild').value   = d.priceChild || '';
+      document.getElementById('priceSingle').value  = d.priceSingle || '';
+      document.getElementById('minPax').value       = d.minPax || '';
+      document.getElementById('included').value     = (d.included || []).join('\n');
+      document.getElementById('excluded').value     = (d.excluded || []).join('\n');
+      document.getElementById('status').checked     = d.status === 'active';
+      document.getElementById('imageUrl').value     = d.imageUrl || '';
+      document.getElementById('pdfUrl').value       = d.pdfUrl || '';
+      if (d.imageUrl) { document.getElementById('img-preview-el').src = d.imageUrl; document.getElementById('img-preview').style.display='block'; }
+      if (d.pdfUrl) { document.getElementById('pdf-name').textContent = 'PDF ที่อัปโหลดแล้ว'; document.getElementById('pdf-preview').style.display='block'; }
+      // Itinerary
+      if (d.itinerary && d.itinerary.length) {
+        document.getElementById('itinerary-container').innerHTML = '';
+        d.itinerary.forEach((it, i) => addDay(it.title, it.desc, i+1));
+      }
+      // Dates
+      if (d.dates && d.dates.length) {
+        document.getElementById('dates-container').innerHTML = '';
+        d.dates.forEach(dt => addDate(dt.from, dt.to, dt.status));
+      }
+    } catch(e) { console.error(e); }
+  }
+
+  // Form submit
+  document.getElementById('tour-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('submit-btn');
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> กำลังบันทึก...';
+    btn.disabled = true;
+
+    try {
+      // Collect itinerary
+      const itinerary = Array.from(document.querySelectorAll('.itinerary-day-form')).map((el, i) => ({
+        day: i+1,
+        title: el.querySelector('.day-title').value,
+        desc:  el.querySelector('.day-desc').value
+      }));
+
+      // Collect dates
+      const dates = Array.from(document.querySelectorAll('.date-row')).map(el => ({
+        from:   el.querySelectorAll('.date-input')[0]?.value || '',
+        to:     el.querySelectorAll('.date-input')[1]?.value || '',
+        status: el.querySelector('.date-status')?.value || 'open'
+      })).filter(d => d.from);
+
+      let imageUrl = document.getElementById('imageUrl').value;
+      let pdfUrl   = document.getElementById('pdfUrl').value;
+
+      // Upload image
+      if (imgFile) imageUrl = await uploadFile(imgFile, `tours/images/${Date.now()}_${imgFile.name}`, 'img');
+      // Upload PDF
+      if (pdfFile) pdfUrl   = await uploadFile(pdfFile, `tours/pdfs/${Date.now()}_${pdfFile.name}`, 'pdf');
+
+      const data = {
+        nameTh:      document.getElementById('nameTh').value.trim(),
+        nameEn:      document.getElementById('nameEn').value.trim(),
+        destination: document.getElementById('destination').value.trim(),
+        category:    document.getElementById('category').value,
+        duration:    document.getElementById('duration').value.trim(),
+        airline:     document.getElementById('airline').value.trim(),
+        badge:       document.getElementById('badge').value,
+        description: document.getElementById('description').value.trim(),
+        priceAdult:  Number(document.getElementById('priceAdult').value) || 0,
+        priceChild:  Number(document.getElementById('priceChild').value) || 0,
+        priceSingle: Number(document.getElementById('priceSingle').value) || 0,
+        minPax:      Number(document.getElementById('minPax').value) || 0,
+        included:    document.getElementById('included').value.split('\n').map(s=>s.trim()).filter(Boolean),
+        excluded:    document.getElementById('excluded').value.split('\n').map(s=>s.trim()).filter(Boolean),
+        status:      document.getElementById('status').checked ? 'active' : 'inactive',
+        imageUrl, pdfUrl, itinerary, dates,
+        updatedAt:   serverTimestamp()
+      };
+
+      if (editId) {
+        await updateDoc(doc(db, 'tours', editId), data);
+        showToast('✅ อัปเดตทัวร์สำเร็จ!');
+      } else {
+        data.createdAt = serverTimestamp();
+        await addDoc(collection(db, 'tours'), data);
+        showToast('✅ เพิ่มทัวร์ใหม่สำเร็จ!');
+        document.getElementById('tour-form').reset();
+        document.getElementById('img-preview').style.display = 'none';
+        document.getElementById('pdf-preview').style.display = 'none';
+        document.getElementById('itinerary-container').innerHTML = '';
+        addDay('', '', 1);
+      }
+    } catch(e) {
+      showToast('❌ เกิดข้อผิดพลาด: ' + e.message, 'error');
+    }
+
+    btn.innerHTML = '<i class="fas fa-save"></i> บันทึกทัวร์';
+    btn.disabled  = false;
+  });
+
+  // Upload file to Storage
+  function uploadFile(file, path, type) {
+    return new Promise((resolve, reject) => {
+      const progressBar = document.getElementById(`${type}-progress-bar`);
+      const progressEl  = document.getElementById(`${type}-progress`);
+      progressEl.style.display = 'block';
+      const storRef = ref(storage, path);
+      const task    = uploadBytesResumable(storRef, file);
+      task.on('state_changed',
+        (snap) => {
+          const pct = (snap.bytesTransferred / snap.totalBytes) * 100;
+          progressBar.style.width = pct + '%';
+        },
+        (err) => reject(err),
+        async () => {
+          const url = await getDownloadURL(task.snapshot.ref);
+          progressEl.style.display = 'none';
+          resolve(url);
+        }
+      );
+    });
+  }
+
+  // Image preview
+  window.previewImage = (input) => {
+    imgFile = input.files[0];
+    if (!imgFile) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      document.getElementById('img-preview-el').src = e.target.result;
+      document.getElementById('img-preview').style.display = 'block';
+    };
+    reader.readAsDataURL(imgFile);
+  };
+  window.previewImageUrl = (url) => {
+    if (!url) return;
+    document.getElementById('img-preview-el').src = url;
+    document.getElementById('img-preview').style.display = 'block';
+  };
+  window.clearImage = () => {
+    imgFile = null;
+    document.getElementById('img-file').value = '';
+    document.getElementById('imageUrl').value = '';
+    document.getElementById('img-preview').style.display = 'none';
+  };
+
+  // PDF preview
+  window.previewPDF = (input) => {
+    pdfFile = input.files[0];
+    if (!pdfFile) return;
+    document.getElementById('pdf-name').textContent = pdfFile.name;
+    document.getElementById('pdf-size').textContent = (pdfFile.size/1024/1024).toFixed(2) + ' MB';
+    document.getElementById('pdf-preview').style.display = 'block';
+  };
+  window.clearPDF = () => {
+    pdfFile = null;
+    document.getElementById('pdf-file').value = '';
+    document.getElementById('pdfUrl').value   = '';
+    document.getElementById('pdf-preview').style.display = 'none';
+  };
+
+  // Drag & drop
+  ['img-drop','pdf-drop'].forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener('dragover', e => { e.preventDefault(); el.classList.add('dragover'); });
+    el.addEventListener('dragleave', () => el.classList.remove('dragover'));
+    el.addEventListener('drop', e => {
+      e.preventDefault(); el.classList.remove('dragover');
+      const file = e.dataTransfer.files[0];
+      if (!file) return;
+      if (id === 'img-drop') { const dt = new DataTransfer(); dt.items.add(file); document.getElementById('img-file').files = dt.files; window.previewImage({ files: [file] }); }
+      else { const dt = new DataTransfer(); dt.items.add(file); document.getElementById('pdf-file').files = dt.files; window.previewPDF({ files: [file] }); }
+    });
+  });
+
+  function showToast(msg, type='') {
+    const c = document.getElementById('toast-container');
+    const t = document.createElement('div');
+    t.className = `toast-item ${type}`;
+    t.textContent = msg;
+    c.appendChild(t);
+    setTimeout(() => t.remove(), 3500);
+    if (!type) setTimeout(() => { window.location.href = 'tours.html'; }, 1500);
+  }
+</script>
+<script>
+  let dayCount = 1;
+
+  function addDay(title='', desc='', num=null) {
+    if (!num) { dayCount++; num = dayCount; }
+    const container = document.getElementById('itinerary-container');
+    const div = document.createElement('div');
+    div.className = 'itinerary-day-form';
+    div.style.cssText = 'border:1px solid var(--border);border-radius:10px;padding:1rem;margin-bottom:0.75rem';
+    div.innerHTML = `
+      <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.75rem">
+        <div style="width:32px;height:32px;background:var(--red);color:white;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.82rem;flex-shrink:0">D${num}</div>
+        <input type="text" class="form-control day-title" placeholder="หัวข้อวันที่ ${num}" value="${title}">
+        <button type="button" class="btn btn-icon btn-danger btn-sm" onclick="this.closest('.itinerary-day-form').remove()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <textarea class="form-control day-desc" rows="2" placeholder="รายละเอียดโปรแกรมวันนี้...">${desc}</textarea>`;
+    container.appendChild(div);
+  }
+
+  function addDate(from='', to='', st='open') {
+    const container = document.getElementById('dates-container');
+    const div = document.createElement('div');
+    div.className = 'date-row';
+    div.style.cssText = 'display:flex;gap:0.5rem;margin-bottom:0.5rem;align-items:center';
+    div.innerHTML = `
+      <input type="date" class="form-control date-input" value="${from}" style="flex:1">
+      <span style="font-size:0.8rem;color:var(--muted)">ถึง</span>
+      <input type="date" class="form-control date-input" value="${to}" style="flex:1">
+      <select class="form-control date-status" style="width:90px;flex-shrink:0">
+        <option value="open" ${st==='open'?'selected':''}>ว่าง</option>
+        <option value="few"  ${st==='few'?'selected':''}>เหลือน้อย</option>
+        <option value="full" ${st==='full'?'selected':''}>เต็ม</option>
+      </select>
+      <button type="button" class="btn btn-icon btn-danger btn-sm" onclick="this.parentElement.remove()">
+        <i class="fas fa-times"></i>
+      </button>`;
+    container.appendChild(div);
+  }
+</script>
+</body>
+</html>

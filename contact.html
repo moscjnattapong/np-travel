@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ติดต่อเรา | NP Travel - Tour by Napapat</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .faq-item {
+      border: 1px solid var(--gray-300);
+      border-radius: var(--radius-md);
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+    }
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.1rem 1.5rem;
+      cursor: pointer;
+      background: var(--white);
+      transition: var(--transition);
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--dark);
+    }
+    .faq-question:hover { background: var(--red-pale); color: var(--red); }
+    .faq-question i { transition: var(--transition); color: var(--red); flex-shrink: 0; }
+    .faq-question.open i { transform: rotate(180deg); }
+    .faq-answer {
+      display: none;
+      padding: 1rem 1.5rem;
+      background: var(--gray-100);
+      font-size: 0.88rem;
+      color: var(--dark-gray);
+      line-height: 1.8;
+      border-top: 1px solid var(--gray-300);
+    }
+    .faq-answer.open { display: block; }
+    .office-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      background: var(--white);
+      border: 1px solid var(--gray-300);
+    }
+    .office-img { width: 100%; height: 180px; object-fit: cover; }
+    .office-body { padding: 1.5rem; }
+    .office-body h4 { font-family: var(--font-th); margin-bottom: 0.75rem; color: var(--dark); }
+    .office-body p { font-size: 0.85rem; color: var(--gray-600); margin-bottom: 0.4rem; }
+    .office-body p i { color: var(--red); width: 16px; margin-right: 0.3rem; }
+    .line-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      background: #06C755;
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: var(--radius-xl);
+      font-size: 1.05rem;
+      font-weight: 700;
+      transition: var(--transition);
+      box-shadow: 0 4px 15px rgba(6,199,85,0.35);
+    }
+    .line-btn:hover { background: #05A544; transform: translateY(-2px); box-shadow: 0 6px 25px rgba(6,199,85,0.45); }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar scrolled" id="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-logo">
+        <div class="logo-icon"><span>NP</span></div>
+        <div class="logo-text-wrap">
+          <span class="logo-text-main">NP Travel</span>
+          <span class="logo-text-sub">Tour by Napapat</span>
+        </div>
+      </a>
+      <ul class="navbar-links">
+        <li><a href="index.html">หน้าแรก</a></li>
+        <li><a href="packages.html">แพ็กเกจทัวร์</a></li>
+        <li><a href="tour-detail.html">ไฮไลท์ทัวร์</a></li>
+        <li><a href="booking.html">จองทัวร์</a></li>
+        <li><a href="contact.html" class="active">ติดต่อเรา</a></li>
+      </ul>
+      <div class="navbar-actions">
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="th">TH</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <a href="booking.html" class="navbar-book-btn"><i class="fas fa-calendar-check"></i> จองเลย</a>
+        <button class="hamburger"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="container page-header-content">
+      <h1>ติดต่อเรา</h1>
+      <div class="breadcrumb">
+        <a href="index.html">หน้าแรก</a>
+        <i class="fas fa-chevron-right"></i>
+        <span>ติดต่อเรา</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK CONTACT -->
+  <div style="background:var(--white);padding:2rem 0;box-shadow:var(--shadow-sm)">
+    <div class="container">
+      <div class="grid-4" style="gap:1rem">
+        <a href="tel:02-xxx-xxxx" style="display:flex;align-items:center;gap:1rem;padding:1rem;background:var(--red-pale);border-radius:var(--radius-md);transition:var(--transition)" onmouseenter="this.style.background='var(--red)'; this.querySelector('i').style.color='white'; this.querySelector('.qc-text').style.color='white'" onmouseleave="this.style.background='var(--red-pale)'; this.querySelector('i').style.color='var(--red)'; this.querySelector('.qc-text').style.color='var(--dark)'">
+          <i class="fas fa-phone" style="font-size:1.4rem;color:var(--red);width:30px;text-align:center;transition:var(--transition)"></i>
+          <div class="qc-text" style="color:var(--dark);transition:var(--transition)">
+            <div style="font-size:0.75rem;opacity:0.7">โทรหาเรา</div>
+            <div style="font-weight:700;font-size:0.95rem">02-xxx-xxxx</div>
+          </div>
+        </a>
+        <a href="#" style="display:flex;align-items:center;gap:1rem;padding:1rem;background:#E8F9EF;border-radius:var(--radius-md);transition:var(--transition)">
+          <i class="fab fa-line" style="font-size:1.4rem;color:#06C755;width:30px;text-align:center"></i>
+          <div>
+            <div style="font-size:0.75rem;color:var(--gray-600)">Line Official</div>
+            <div style="font-weight:700;font-size:0.95rem;color:var(--dark)">@nptravel</div>
+          </div>
+        </a>
+        <a href="mailto:info@nptravel.co.th" style="display:flex;align-items:center;gap:1rem;padding:1rem;background:var(--red-pale);border-radius:var(--radius-md);transition:var(--transition)">
+          <i class="fas fa-envelope" style="font-size:1.4rem;color:var(--red);width:30px;text-align:center"></i>
+          <div>
+            <div style="font-size:0.75rem;color:var(--gray-600)">อีเมล</div>
+            <div style="font-weight:700;font-size:0.92rem;color:var(--dark)">info@nptravel.co.th</div>
+          </div>
+        </a>
+        <div style="display:flex;align-items:center;gap:1rem;padding:1rem;background:var(--light);border-radius:var(--radius-md)">
+          <i class="fas fa-clock" style="font-size:1.4rem;color:var(--red);width:30px;text-align:center"></i>
+          <div>
+            <div style="font-size:0.75rem;color:var(--gray-600)">เวลาทำการ</div>
+            <div style="font-weight:700;font-size:0.92rem;color:var(--dark)">จ-ศ 9:00-18:00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTACT SECTION -->
+  <section class="section">
+    <div class="container">
+      <div class="contact-layout">
+
+        <!-- LEFT: Contact Info -->
+        <div>
+          <div class="contact-info-card animate-on-scroll">
+            <h2>มาพูดคุยกัน!</h2>
+            <p>เราพร้อมให้คำแนะนำและช่วยวางแผนทริปในฝันของคุณ ทีมงานผู้เชี่ยวชาญยินดีให้บริการ</p>
+
+            <div class="contact-info-item">
+              <div class="contact-info-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <div class="contact-info-text">
+                <div class="label">ที่อยู่สำนักงาน</div>
+                <div class="value">123 ถนนสุขุมวิท แขวงคลองเตย<br>เขตคลองเตย กรุงเทพฯ 10110</div>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <div class="contact-info-icon"><i class="fas fa-phone-alt"></i></div>
+              <div class="contact-info-text">
+                <div class="label">โทรศัพท์</div>
+                <div class="value">02-xxx-xxxx<br>096-xxx-xxxx (ด่วน)</div>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <div class="contact-info-icon"><i class="fas fa-envelope"></i></div>
+              <div class="contact-info-text">
+                <div class="label">อีเมล</div>
+                <div class="value">info@nptravel.co.th<br>booking@nptravel.co.th</div>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <div class="contact-info-icon"><i class="fas fa-clock"></i></div>
+              <div class="contact-info-text">
+                <div class="label">เวลาทำการ</div>
+                <div class="value">จันทร์-ศุกร์: 9:00-18:00 น.<br>เสาร์: 9:00-15:00 น.<br>อาทิตย์: ปิดทำการ</div>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <div class="contact-info-icon"><i class="fas fa-fax"></i></div>
+              <div class="contact-info-text">
+                <div class="label">ใบอนุญาตประกอบธุรกิจนำเที่ยว</div>
+                <div class="value">เลขที่ 11/xxxxx</div>
+              </div>
+            </div>
+
+            <p class="contact-social-title">ติดตามเราได้ที่</p>
+            <div class="contact-social">
+              <a href="#" class="social-btn" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" class="social-btn" title="Line"><i class="fab fa-line"></i></a>
+              <a href="#" class="social-btn" title="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" class="social-btn" title="TikTok"><i class="fab fa-tiktok"></i></a>
+              <a href="#" class="social-btn" title="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+
+          <!-- Line CTA -->
+          <div style="margin-top:1.5rem">
+            <a href="#" class="line-btn">
+              <i class="fab fa-line" style="font-size:1.5rem"></i>
+              เพิ่มเพื่อน Line: @nptravel
+            </a>
+            <p style="text-align:center;font-size:0.8rem;color:var(--gray-500);margin-top:0.5rem">ตอบกลับภายใน 5 นาที ในเวลาทำการ</p>
+          </div>
+        </div>
+
+        <!-- RIGHT: Contact Form -->
+        <div class="contact-form-card animate-on-scroll">
+          <h3>ส่งข้อความถึงเรา</h3>
+          <p>กรอกแบบฟอร์มด้านล่าง เราจะติดต่อกลับภายใน 24 ชั่วโมง</p>
+
+          <form id="contact-form">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>ชื่อ <span style="color:var(--red)">*</span></label>
+                <input type="text" placeholder="ชื่อ-นามสกุล" required>
+              </div>
+              <div class="form-group">
+                <label>เบอร์โทร <span style="color:var(--red)">*</span></label>
+                <input type="tel" placeholder="0xx-xxx-xxxx" required>
+              </div>
+              <div class="form-group full">
+                <label>อีเมล <span style="color:var(--red)">*</span></label>
+                <input type="email" placeholder="email@example.com" required>
+              </div>
+              <div class="form-group full">
+                <label>ทัวร์ที่สนใจ</label>
+                <select>
+                  <option value="">-- เลือกทัวร์ที่สนใจ --</option>
+                  <option>ทัวร์จีน</option>
+                  <option>ทัวร์ญี่ปุ่น</option>
+                  <option>ทัวร์เกาหลี</option>
+                  <option>ทัวร์ยุโรป</option>
+                  <option>ทัวร์ทะเล</option>
+                  <option>ทัวร์แพ็กเกจอื่นๆ</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>จำนวนผู้เดินทาง</label>
+                <select>
+                  <option>1 คน</option>
+                  <option selected>2 คน</option>
+                  <option>3-4 คน</option>
+                  <option>5-8 คน</option>
+                  <option>กรุ๊ปใหญ่ (9+)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>งบประมาณ (ต่อคน)</label>
+                <select>
+                  <option>ต่ำกว่า ฿20,000</option>
+                  <option>฿20,000 - ฿35,000</option>
+                  <option>฿35,000 - ฿50,000</option>
+                  <option>มากกว่า ฿50,000</option>
+                  <option>ยังไม่แน่ใจ</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>วันที่ต้องการเดินทาง</label>
+                <input type="date">
+              </div>
+              <div class="form-group">
+                <label>ช่องทางที่ต้องการให้ติดต่อ</label>
+                <select>
+                  <option>โทรศัพท์</option>
+                  <option>Line</option>
+                  <option>อีเมล</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label>เรื่องที่ต้องการสอบถาม <span style="color:var(--red)">*</span></label>
+                <select required>
+                  <option value="">-- เลือกหัวข้อ --</option>
+                  <option>สอบถามราคาทัวร์</option>
+                  <option>จองทัวร์</option>
+                  <option>แก้ไขการจอง</option>
+                  <option>ยกเลิกทัวร์</option>
+                  <option>ทัวร์กรุ๊ปส่วนตัว (Private)</option>
+                  <option>ข้อเสนอแนะ/ร้องเรียน</option>
+                  <option>อื่นๆ</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label>ข้อความ <span style="color:var(--red)">*</span></label>
+                <textarea placeholder="พิมพ์ข้อความที่ต้องการสอบถาม..." style="min-height:130px" required></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;justify-content:center;margin-top:0.5rem">
+              <i class="fas fa-paper-plane"></i> ส่งข้อความ
+            </button>
+            <p style="text-align:center;font-size:0.78rem;color:var(--gray-500);margin-top:0.75rem">
+              เราจะตอบกลับภายใน 24 ชั่วโมง (ในวันทำการ)
+            </p>
+          </form>
+        </div>
+
+      </div><!-- end contact-layout -->
+    </div>
+  </section>
+
+  <!-- OFFICE BRANCHES -->
+  <section class="section section-light">
+    <div class="container">
+      <div class="section-header">
+        <span class="label">สาขาของเรา</span>
+        <h2 class="section-title">ที่ตั้งสำนักงาน</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="grid-3">
+        <div class="office-card animate-on-scroll">
+          <img class="office-img" src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&q=80" alt="สาขาสุขุมวิท">
+          <div class="office-body">
+            <h4>🏢 สาขาสุขุมวิท (สำนักงานใหญ่)</h4>
+            <p><i class="fas fa-map-marker-alt"></i> 123 ถ.สุขุมวิท แขวงคลองเตย กรุงเทพฯ 10110</p>
+            <p><i class="fas fa-phone"></i> 02-xxx-xxxx</p>
+            <p><i class="fas fa-clock"></i> จ-ศ 9:00-18:00 | ส 9:00-15:00</p>
+            <p><i class="fas fa-subway"></i> BTS อโศก / MRT สุขุมวิท</p>
+          </div>
+        </div>
+        <div class="office-card animate-on-scroll">
+          <img class="office-img" src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80" alt="สาขาสยาม">
+          <div class="office-body">
+            <h4>🏢 สาขาสยาม</h4>
+            <p><i class="fas fa-map-marker-alt"></i> ชั้น 3 สยามพารากอน ถ.พระราม 1 กรุงเทพฯ 10330</p>
+            <p><i class="fas fa-phone"></i> 02-xxx-xxxx</p>
+            <p><i class="fas fa-clock"></i> ทุกวัน 10:00-21:00</p>
+            <p><i class="fas fa-subway"></i> BTS สยาม</p>
+          </div>
+        </div>
+        <div class="office-card animate-on-scroll">
+          <img class="office-img" src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=600&q=80" alt="สาขาออนไลน์">
+          <div class="office-body">
+            <h4>💻 บริการออนไลน์</h4>
+            <p><i class="fab fa-line"></i> Line: @nptravel</p>
+            <p><i class="fab fa-facebook"></i> fb.com/nptravel</p>
+            <p><i class="fas fa-envelope"></i> info@nptravel.co.th</p>
+            <p><i class="fas fa-clock"></i> ออนไลน์ตลอด 24/7</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAP SECTION -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="label">แผนที่</span>
+        <h2 class="section-title">ค้นหาเราได้ที่นี่</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="map-section animate-on-scroll">
+        <div class="map-container">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3875.8143830226!2d100.5602!3d13.7284!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTPCsDQzJzQyLjIiTiAxMDDCsDMzJzM3LjIiRQ!5e0!3m2!1sth!2sth!4v1234567890"
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            title="NP Travel Location">
+          </iframe>
+        </div>
+        <div style="text-align:center;margin-top:1rem">
+          <a href="https://maps.google.com" target="_blank" class="btn btn-outline">
+            <i class="fas fa-map-marked-alt"></i> เปิดใน Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section class="section section-light">
+    <div class="container">
+      <div class="section-header">
+        <span class="label">คำถามที่พบบ่อย</span>
+        <h2 class="section-title">FAQ</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">มีคำถาม? เราตอบให้หมดเลย</p>
+      </div>
+      <div style="max-width:800px;margin:0 auto">
+        <div class="faq-item animate-on-scroll">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            ต้องวางมัดจำเท่าไรเพื่อจองทัวร์?
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            วางมัดจำขั้นต่ำ 5,000 บาท/ท่าน ภายใน 3 วันหลังจองเพื่อยืนยันที่นั่ง และชำระส่วนที่เหลือก่อนเดินทาง 30 วัน
+          </div>
+        </div>
+        <div class="faq-item animate-on-scroll">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            ทัวร์รวมตั๋วเครื่องบินหรือไม่?
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            ขึ้นอยู่กับแต่ละแพ็กเกจ โดยส่วนใหญ่ทัวร์จีน ญี่ปุ่น เกาหลี จะรวมตั๋วเครื่องบินแล้ว กรุณาตรวจสอบในรายละเอียดของแต่ละแพ็กเกจ
+          </div>
+        </div>
+        <div class="faq-item animate-on-scroll">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            ยกเลิกทัวร์ได้หรือไม่ มีค่าใช้จ่ายอะไรบ้าง?
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            สามารถยกเลิกได้ โดยมีเงื่อนไขดังนี้: ยกเลิกก่อน 45 วัน คืนเงินเต็มจำนวน (หักค่าธรรมเนียมธนาคาร), ยกเลิก 30-44 วัน หัก 50%, ยกเลิก 15-29 วัน หัก 75%, ยกเลิกน้อยกว่า 15 วัน ไม่คืนเงิน
+          </div>
+        </div>
+        <div class="faq-item animate-on-scroll">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            เด็กสามารถเดินทางได้หรือไม่ มีราคาพิเศษไหม?
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            เด็กอายุต่ำกว่า 12 ปี (พักรวมกับผู้ปกครองมีเตียง) ได้รับส่วนลด 30% จากราคาผู้ใหญ่ เด็กอายุต่ำกว่า 2 ปี คิดเฉพาะค่าตั๋วเครื่องบินเท่านั้น
+          </div>
+        </div>
+        <div class="faq-item animate-on-scroll">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            ต้องทำวีซ่าเองหรือไม่?
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            สำหรับคนไทย การเดินทางไปจีนปัจจุบัน (2026) ได้รับการยกเว้นวีซ่า 30 วัน ส่วนญี่ปุ่นและเกาหลียกเว้นวีซ่า 90 วัน แต่ทั้งนี้ขึ้นอยู่กับนโยบายที่อาจเปลี่ยนแปลงได้ NP Travel จะแจ้งให้ทราบล่วงหน้า
+          </div>
+        </div>
+        <div class="faq-item animate-on-scroll">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            มีประกันการเดินทางหรือไม่?
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            ทุกทริปรวมประกันการเดินทางจากบริษัทประกันชั้นนำ ครอบคลุมอุบัติเหตุ การรักษาพยาบาล และการยกเลิกทัวร์ในกรณีฉุกเฉิน วงเงินประกัน 1-2 ล้านบาทต่อท่าน
+          </div>
+        </div>
+        <div class="faq-item animate-on-scroll">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            ชำระเงินได้ทางไหนบ้าง?
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            รับชำระผ่าน: โอนเงินผ่านธนาคาร (กสิกร/กรุงไทย/SCB), บัตรเครดิต/เดบิต ทุกธนาคาร, QR Code PromptPay, เงินสด (ชำระที่สำนักงาน) และ Installment บัตรเครดิต 0% 3-6 เดือน (สำหรับบัตรที่ร่วมรายการ)
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section">
+    <div class="container">
+      <div class="promo-banner animate-on-scroll">
+        <h2>พร้อมเดินทางแล้วหรือยัง?</h2>
+        <p>ปรึกษาทีมงานผู้เชี่ยวชาญของเราได้เลย เราพร้อมจัดทริปในฝันให้คุณ!</p>
+        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+          <a href="packages.html" class="btn btn-gold btn-lg">
+            <i class="fas fa-search"></i> ดูแพ็กเกจทัวร์
+          </a>
+          <a href="booking.html" class="btn btn-white btn-lg">
+            <i class="fas fa-calendar-check"></i> จองทันที
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="navbar-logo" style="margin-bottom:1rem">
+            <div class="logo-icon"><span>NP</span></div>
+            <div class="logo-text-wrap">
+              <span class="logo-text-main">NP Travel</span>
+              <span class="logo-text-sub">Tour by Napapat</span>
+            </div>
+          </div>
+          <p class="footer-tagline">บริษัทจัดนำเที่ยวมืออาชีพ ด้วยประสบการณ์กว่า 15 ปี</p>
+          <div class="footer-social">
+            <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-line"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-tiktok"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>ลิงก์ด่วน</h4>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="fas fa-chevron-right"></i> หน้าแรก</a></li>
+            <li><a href="packages.html"><i class="fas fa-chevron-right"></i> แพ็กเกจทัวร์</a></li>
+            <li><a href="tour-detail.html"><i class="fas fa-chevron-right"></i> ไฮไลท์ทัวร์</a></li>
+            <li><a href="booking.html"><i class="fas fa-chevron-right"></i> จองทัวร์</a></li>
+            <li><a href="contact.html"><i class="fas fa-chevron-right"></i> ติดต่อเรา</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>ทัวร์ยอดนิยม</h4>
+          <ul class="footer-links">
+            <li><a href="packages.html"><i class="fas fa-chevron-right"></i> ทัวร์จีน</a></li>
+            <li><a href="packages.html"><i class="fas fa-chevron-right"></i> ทัวร์ญี่ปุ่น</a></li>
+            <li><a href="packages.html"><i class="fas fa-chevron-right"></i> ทัวร์เกาหลี</a></li>
+            <li><a href="packages.html"><i class="fas fa-chevron-right"></i> ทัวร์ยุโรป</a></li>
+            <li><a href="packages.html"><i class="fas fa-chevron-right"></i> ทัวร์ทะเล</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>ติดต่อเรา</h4>
+          <ul class="footer-contact">
+            <li><i class="fas fa-map-marker-alt"></i><span>123 ถ.สุขุมวิท แขวงคลองเตย กรุงเทพฯ 10110</span></li>
+            <li><i class="fas fa-phone"></i><span>02-xxx-xxxx | 096-xxx-xxxx</span></li>
+            <li><i class="fas fa-envelope"></i><span>info@nptravel.co.th</span></li>
+            <li><i class="fab fa-line"></i><span>@nptravel</span></li>
+          </ul>
+          <div class="footer-newsletter" style="margin-top:1.5rem">
+            <p style="font-size:0.82rem;color:rgba(255,255,255,0.6);margin-bottom:0.75rem">สมัครรับข่าวสาร</p>
+            <div class="newsletter-input-wrap">
+              <input type="email" placeholder="อีเมลของคุณ">
+              <button>สมัคร</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 NP Travel - Tour by Napapat. สงวนลิขสิทธิ์ทุกประการ</p>
+        <div class="footer-bottom-links">
+          <a href="#">นโยบายความเป็นส่วนตัว</a>
+          <a href="#">เงื่อนไขการใช้งาน</a>
+          <a href="#">แผนผังเว็บไซต์</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top"><i class="fas fa-arrow-up"></i></button>
+
+  <script src="js/main.js"></script>
+  <script>
+    function toggleFaq(el) {
+      const answer = el.nextElementSibling;
+      el.classList.toggle('open');
+      answer.classList.toggle('open');
+    }
+  </script>
+</body>
+</html>

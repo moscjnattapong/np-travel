@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>จองทัวร์ | NP Travel - Tour by Napapat</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .step-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 3rem;
+    }
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      position: relative;
+    }
+    .step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 18px;
+      left: calc(50% + 20px);
+      width: 100px;
+      height: 2px;
+      background: var(--gray-300);
+    }
+    .step.done:not(:last-child)::after,
+    .step.active:not(:last-child)::after { background: var(--red); }
+    .step-circle {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 2px solid var(--gray-300);
+      background: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gray-500);
+      transition: var(--transition);
+    }
+    .step.active .step-circle, .step.done .step-circle {
+      background: var(--red);
+      border-color: var(--red);
+      color: white;
+    }
+    .step-label { font-size: 0.78rem; color: var(--gray-500); white-space: nowrap; }
+    .step.active .step-label { color: var(--red); font-weight: 600; }
+    .step-gap { width: 100px; height: 2px; background: var(--gray-300); flex-shrink: 0; }
+    .payment-method {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .payment-card {
+      border: 2px solid var(--gray-300);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .payment-card:hover, .payment-card.selected {
+      border-color: var(--red);
+      background: var(--red-pale);
+    }
+    .payment-card i { font-size: 1.8rem; color: var(--gray-500); margin-bottom: 0.4rem; display: block; }
+    .payment-card.selected i { color: var(--red); }
+    .payment-card span { font-size: 0.82rem; font-weight: 600; color: var(--dark); }
+    .form-required-note {
+      font-size: 0.8rem;
+      color: var(--gray-500);
+      margin-bottom: 1.5rem;
+    }
+    .form-required-note .req { color: var(--red); }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar scrolled" id="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-logo">
+        <div class="logo-icon"><span>NP</span></div>
+        <div class="logo-text-wrap">
+          <span class="logo-text-main">NP Travel</span>
+          <span class="logo-text-sub">Tour by Napapat</span>
+        </div>
+      </a>
+      <ul class="navbar-links">
+        <li><a href="index.html">หน้าแรก</a></li>
+        <li><a href="packages.html">แพ็กเกจทัวร์</a></li>
+        <li><a href="tour-detail.html">ไฮไลท์ทัวร์</a></li>
+        <li><a href="booking.html" class="active">จองทัวร์</a></li>
+        <li><a href="contact.html">ติดต่อเรา</a></li>
+      </ul>
+      <div class="navbar-actions">
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="th">TH</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button class="hamburger"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="container page-header-content">
+      <h1>จองทัวร์</h1>
+      <div class="breadcrumb">
+        <a href="index.html">หน้าแรก</a>
+        <i class="fas fa-chevron-right"></i>
+        <a href="packages.html">แพ็กเกจทัวร์</a>
+        <i class="fas fa-chevron-right"></i>
+        <span>จองทัวร์</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <section class="section">
+    <div class="container">
+
+      <!-- STEP BAR -->
+      <div class="step-bar animate-on-scroll">
+        <div class="step done">
+          <div class="step-circle"><i class="fas fa-check"></i></div>
+          <div class="step-label">เลือกทัวร์</div>
+        </div>
+        <div class="step-gap"></div>
+        <div class="step active">
+          <div class="step-circle">2</div>
+          <div class="step-label">กรอกข้อมูล</div>
+        </div>
+        <div class="step-gap"></div>
+        <div class="step">
+          <div class="step-circle">3</div>
+          <div class="step-label">ชำระเงิน</div>
+        </div>
+        <div class="step-gap"></div>
+        <div class="step">
+          <div class="step-circle">4</div>
+          <div class="step-label">ยืนยัน</div>
+        </div>
+      </div>
+
+      <!-- BOOKING LAYOUT -->
+      <div class="booking-layout">
+
+        <!-- LEFT: FORM -->
+        <div>
+          <form id="booking-form">
+
+            <!-- TOUR SELECTION -->
+            <div class="booking-form-section animate-on-scroll">
+              <h3 class="form-section-title"><i class="fas fa-map-marked-alt"></i> เลือกแพ็กเกจทัวร์</h3>
+              <div class="form-grid">
+                <div class="form-group full">
+                  <label>แพ็กเกจทัวร์ <span class="req">*</span></label>
+                  <select required onchange="updateTourInfo(this.value)">
+                    <option value="">-- เลือกแพ็กเกจ --</option>
+                    <option value="bkk" selected>ปักกิ่ง กำแพงเมืองจีน 6 วัน 5 คืน - ฿19,900/คน</option>
+                    <option value="sha">เซี่ยงไฮ้ ซูโจว หังโจว 5 วัน 4 คืน - ฿17,500/คน</option>
+                    <option value="zjj">จางเจียเจี้ย เขาอวตาร 6 วัน 5 คืน - ฿22,900/คน</option>
+                    <option value="tky">โตเกียว ฟูจิ ญี่ปุ่น 7 วัน 5 คืน - ฿38,900/คน</option>
+                    <option value="sel">โซล บูซาน เกาหลี 5 วัน 3 คืน - ฿24,500/คน</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>วันเดินทาง <span class="req">*</span></label>
+                  <select required>
+                    <option value="">-- เลือกวันเดินทาง --</option>
+                    <option>15-20 เม.ย. 2026</option>
+                    <option>1-6 พ.ค. 2026</option>
+                    <option>15-20 พ.ค. 2026</option>
+                    <option>5-10 มิ.ย. 2026</option>
+                    <option>20-25 มิ.ย. 2026</option>
+                    <option>10-15 ก.ค. 2026</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>ประเภทห้องพัก <span class="req">*</span></label>
+                  <select required>
+                    <option>ห้องคู่ (Twin/Double)</option>
+                    <option>ห้องเดี่ยว (+฿5,000)</option>
+                    <option>ห้องสาม (Triple)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>ผู้ใหญ่ <span class="req">*</span></label>
+                  <select id="booking-adults" required onchange="updatePassengers()">
+                    <option value="1">1 คน</option>
+                    <option value="2" selected>2 คน</option>
+                    <option value="3">3 คน</option>
+                    <option value="4">4 คน</option>
+                    <option value="5">5 คน</option>
+                    <option value="6">6 คน</option>
+                    <option value="7">7 คน</option>
+                    <option value="8">8+ คน (ติดต่อเรา)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>เด็ก (อายุต่ำกว่า 12 ปี)</label>
+                  <select>
+                    <option value="0">0 คน</option>
+                    <option value="1">1 คน</option>
+                    <option value="2">2 คน</option>
+                    <option value="3">3 คน</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>เด็กทารก (อายุต่ำกว่า 2 ปี)</label>
+                  <select>
+                    <option value="0">0 คน</option>
+                    <option value="1">1 คน</option>
+                    <option value="2">2 คน</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- CONTACT INFO -->
+            <div class="booking-form-section animate-on-scroll">
+              <h3 class="form-section-title"><i class="fas fa-user-circle"></i> ข้อมูลผู้ติดต่อ</h3>
+              <p class="form-required-note"><span class="req">*</span> จำเป็นต้องกรอก</p>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>คำนำหน้า <span class="req">*</span></label>
+                  <select required>
+                    <option>นาย</option>
+                    <option>นาง</option>
+                    <option>นางสาว</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>&nbsp;</label>
+                </div>
+                <div class="form-group">
+                  <label>ชื่อ (ภาษาไทย) <span class="req">*</span></label>
+                  <input type="text" placeholder="ชื่อ" required>
+                </div>
+                <div class="form-group">
+                  <label>นามสกุล (ภาษาไทย) <span class="req">*</span></label>
+                  <input type="text" placeholder="นามสกุล" required>
+                </div>
+                <div class="form-group">
+                  <label>ชื่อ (ภาษาอังกฤษ) <span class="req">*</span></label>
+                  <input type="text" placeholder="First Name (ตามพาสปอร์ต)" required>
+                </div>
+                <div class="form-group">
+                  <label>นามสกุล (ภาษาอังกฤษ) <span class="req">*</span></label>
+                  <input type="text" placeholder="Last Name (ตามพาสปอร์ต)" required>
+                </div>
+                <div class="form-group">
+                  <label>เบอร์โทรศัพท์ <span class="req">*</span></label>
+                  <input type="tel" placeholder="0xx-xxx-xxxx" required>
+                </div>
+                <div class="form-group">
+                  <label>อีเมล <span class="req">*</span></label>
+                  <input type="email" placeholder="email@example.com" required>
+                </div>
+                <div class="form-group">
+                  <label>Line ID</label>
+                  <input type="text" placeholder="Line ID (ไม่บังคับ)">
+                </div>
+                <div class="form-group">
+                  <label>วันเกิด <span class="req">*</span></label>
+                  <input type="date" required>
+                </div>
+                <div class="form-group">
+                  <label>เลขบัตรประชาชน <span class="req">*</span></label>
+                  <input type="text" placeholder="x-xxxx-xxxxx-xx-x" maxlength="17" required>
+                </div>
+                <div class="form-group">
+                  <label>เลขพาสปอร์ต <span class="req">*</span></label>
+                  <input type="text" placeholder="เลขพาสปอร์ต" required>
+                </div>
+                <div class="form-group">
+                  <label>วันหมดอายุพาสปอร์ต <span class="req">*</span></label>
+                  <input type="date" required>
+                </div>
+                <div class="form-group full">
+                  <label>ที่อยู่</label>
+                  <textarea placeholder="ที่อยู่สำหรับจัดส่งเอกสาร (ถ้ามี)"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- PASSENGERS -->
+            <div class="booking-form-section animate-on-scroll">
+              <h3 class="form-section-title"><i class="fas fa-users"></i> ข้อมูลผู้โดยสาร</h3>
+              <p style="font-size:0.85rem;color:var(--gray-600);margin-bottom:1.5rem">
+                กรอกข้อมูลผู้โดยสารทุกท่าน (ตามพาสปอร์ต) เพื่อออกตั๋วเครื่องบิน
+              </p>
+              <div id="passengers-container">
+                <!-- Passenger 1 (default) -->
+                <div class="passenger-block">
+                  <div class="passenger-title"><i class="fas fa-user"></i> ผู้โดยสารที่ 1 (ผู้จอง)</div>
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label>ชื่อ (ไทย) <span class="req">*</span></label>
+                      <input type="text" placeholder="ชื่อ" required>
+                    </div>
+                    <div class="form-group">
+                      <label>นามสกุล (ไทย) <span class="req">*</span></label>
+                      <input type="text" placeholder="นามสกุล" required>
+                    </div>
+                    <div class="form-group">
+                      <label>First Name (EN) <span class="req">*</span></label>
+                      <input type="text" placeholder="First Name" required>
+                    </div>
+                    <div class="form-group">
+                      <label>Last Name (EN) <span class="req">*</span></label>
+                      <input type="text" placeholder="Last Name" required>
+                    </div>
+                    <div class="form-group">
+                      <label>วันเกิด <span class="req">*</span></label>
+                      <input type="date" required>
+                    </div>
+                    <div class="form-group">
+                      <label>เลขบัตร/พาสปอร์ต <span class="req">*</span></label>
+                      <input type="text" placeholder="หมายเลขบัตร" required>
+                    </div>
+                  </div>
+                </div>
+                <div class="passenger-block">
+                  <div class="passenger-title"><i class="fas fa-user"></i> ผู้โดยสารที่ 2</div>
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label>ชื่อ (ไทย) <span class="req">*</span></label>
+                      <input type="text" placeholder="ชื่อ" required>
+                    </div>
+                    <div class="form-group">
+                      <label>นามสกุล (ไทย) <span class="req">*</span></label>
+                      <input type="text" placeholder="นามสกุล" required>
+                    </div>
+                    <div class="form-group">
+                      <label>First Name (EN) <span class="req">*</span></label>
+                      <input type="text" placeholder="First Name" required>
+                    </div>
+                    <div class="form-group">
+                      <label>Last Name (EN) <span class="req">*</span></label>
+                      <input type="text" placeholder="Last Name" required>
+                    </div>
+                    <div class="form-group">
+                      <label>วันเกิด <span class="req">*</span></label>
+                      <input type="date" required>
+                    </div>
+                    <div class="form-group">
+                      <label>เลขบัตร/พาสปอร์ต <span class="req">*</span></label>
+                      <input type="text" placeholder="หมายเลขบัตร" required>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ADDITIONAL INFO -->
+            <div class="booking-form-section animate-on-scroll">
+              <h3 class="form-section-title"><i class="fas fa-clipboard-list"></i> ข้อมูลเพิ่มเติม</h3>
+              <div class="form-grid">
+                <div class="form-group full">
+                  <label>อาหารพิเศษ / ข้อจำกัด</label>
+                  <select>
+                    <option value="">ไม่มี</option>
+                    <option>อาหารมุสลิม (Halal)</option>
+                    <option>มังสวิรัติ (Vegetarian)</option>
+                    <option>ไม่กินเนื้อหมู</option>
+                    <option>ไม่กินอาหารทะเล</option>
+                    <option>อื่นๆ (ระบุในช่องหมายเหตุ)</option>
+                  </select>
+                </div>
+                <div class="form-group full">
+                  <label>ความต้องการพิเศษ / หมายเหตุ</label>
+                  <textarea placeholder="เช่น ต้องการรถเข็น, ห้องพักชั้นล่าง, ฉลองวันเกิด, ฯลฯ" style="min-height:100px"></textarea>
+                </div>
+                <div class="form-group full">
+                  <label>รู้จัก NP Travel จากที่ไหน</label>
+                  <select>
+                    <option>Facebook</option>
+                    <option>Instagram</option>
+                    <option>Google</option>
+                    <option>TikTok</option>
+                    <option>เพื่อนแนะนำ</option>
+                    <option>Line</option>
+                    <option>อื่นๆ</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- PAYMENT -->
+            <div class="booking-form-section animate-on-scroll">
+              <h3 class="form-section-title"><i class="fas fa-credit-card"></i> วิธีการชำระเงิน</h3>
+              <div class="payment-method">
+                <div class="payment-card selected" onclick="selectPayment(this)">
+                  <i class="fas fa-university"></i>
+                  <span>โอนเงินผ่านธนาคาร</span>
+                </div>
+                <div class="payment-card" onclick="selectPayment(this)">
+                  <i class="fab fa-cc-visa"></i>
+                  <span>บัตรเครดิต/เดบิต</span>
+                </div>
+                <div class="payment-card" onclick="selectPayment(this)">
+                  <i class="fas fa-qrcode"></i>
+                  <span>QR Code PromptPay</span>
+                </div>
+              </div>
+              <!-- Bank Transfer Info -->
+              <div id="bank-info" style="background:var(--gray-100);border-radius:var(--radius-md);padding:1.2rem;margin-top:1rem">
+                <p style="font-weight:700;margin-bottom:0.75rem;font-size:0.9rem">ข้อมูลบัญชีธนาคาร:</p>
+                <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:0.5rem;font-size:0.88rem">
+                  <div>
+                    <p style="color:var(--gray-500);font-size:0.78rem">ธนาคาร</p>
+                    <p style="font-weight:600">กสิกรไทย (KBANK)</p>
+                  </div>
+                  <div>
+                    <p style="color:var(--gray-500);font-size:0.78rem">ชื่อบัญชี</p>
+                    <p style="font-weight:600">บริษัท NP Travel จำกัด</p>
+                  </div>
+                  <div>
+                    <p style="color:var(--gray-500);font-size:0.78rem">เลขบัญชี</p>
+                    <p style="font-weight:600;color:var(--red)">xxx-x-xxxxx-x</p>
+                  </div>
+                  <div>
+                    <p style="color:var(--gray-500);font-size:0.78rem">สาขา</p>
+                    <p style="font-weight:600">สุขุมวิท</p>
+                  </div>
+                </div>
+                <div style="margin-top:1rem">
+                  <label style="font-size:0.82rem;font-weight:600;color:var(--dark-gray)">แนบสลิปการโอนเงิน</label>
+                  <div style="border:2px dashed var(--gray-300);border-radius:var(--radius-sm);padding:2rem;text-align:center;margin-top:0.5rem;cursor:pointer;transition:var(--transition)"
+                    onmouseenter="this.style.borderColor='var(--red)'"
+                    onmouseleave="this.style.borderColor='var(--gray-300)'"
+                    onclick="document.getElementById('slip-upload').click()">
+                    <i class="fas fa-cloud-upload-alt" style="font-size:2rem;color:var(--gray-500);margin-bottom:0.5rem;display:block"></i>
+                    <p style="font-size:0.85rem;color:var(--gray-500)">คลิกเพื่ออัปโหลดสลิป<br><span style="font-size:0.78rem">รองรับ JPG, PNG, PDF (สูงสุด 5MB)</span></p>
+                    <input type="file" id="slip-upload" accept="image/*,.pdf" style="display:none" onchange="previewSlip(this)">
+                  </div>
+                  <div id="slip-preview" style="display:none;margin-top:0.75rem;text-align:center">
+                    <img id="slip-img" src="" alt="slip" style="max-height:150px;border-radius:8px">
+                    <p id="slip-name" style="font-size:0.8rem;color:var(--gray-600);margin-top:0.3rem"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TERMS -->
+            <div class="booking-form-section animate-on-scroll">
+              <h3 class="form-section-title"><i class="fas fa-file-contract"></i> เงื่อนไขและข้อตกลง</h3>
+              <div style="background:var(--gray-100);border-radius:var(--radius-sm);padding:1rem;max-height:150px;overflow-y:auto;font-size:0.82rem;color:var(--dark-gray);line-height:1.8;margin-bottom:1rem">
+                <p><strong>เงื่อนไขการจองทัวร์:</strong></p>
+                <ol style="padding-left:1.2rem;margin-top:0.5rem">
+                  <li>ราคาทัวร์รวมภาษีมูลค่าเพิ่ม 7% แล้ว</li>
+                  <li>บริษัทขอสงวนสิทธิ์ในการเปลี่ยนแปลงโปรแกรมตามความเหมาะสม</li>
+                  <li>ลูกค้าต้องมีพาสปอร์ตที่มีอายุเหลือไม่น้อยกว่า 6 เดือน</li>
+                  <li>บริษัทไม่รับผิดชอบต่อความล่าช้าของสายการบิน</li>
+                  <li>การยกเลิกทัวร์เป็นไปตามนโยบายที่ระบุในรายการทัวร์</li>
+                  <li>ราคาทัวร์เป็นราคารวมสำหรับผู้ใหญ่พักคู่ ผู้ที่ต้องการพักเดี่ยวต้องชำระค่าพักเดี่ยวเพิ่ม</li>
+                </ol>
+              </div>
+              <label style="display:flex;align-items:flex-start;gap:0.75rem;cursor:pointer">
+                <input type="checkbox" id="terms-check" required style="margin-top:3px;accent-color:var(--red);width:18px;height:18px">
+                <span style="font-size:0.88rem;color:var(--dark-gray)">
+                  ฉันได้อ่านและยอมรับ <a href="#" style="color:var(--red);font-weight:600">เงื่อนไขการใช้บริการ</a>
+                  และ <a href="#" style="color:var(--red);font-weight:600">นโยบายความเป็นส่วนตัว</a> ของ NP Travel แล้ว
+                  <span class="req">*</span>
+                </span>
+              </label>
+            </div>
+
+            <!-- SUBMIT -->
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;justify-content:center;font-size:1.05rem;margin-top:1rem">
+              <i class="fas fa-paper-plane"></i> ส่งใบจองทัวร์
+            </button>
+            <p style="text-align:center;font-size:0.8rem;color:var(--gray-500);margin-top:0.75rem">
+              <i class="fas fa-lock"></i> ข้อมูลของคุณปลอดภัย เราเข้ารหัสด้วย SSL 256-bit
+            </p>
+
+          </form>
+        </div><!-- end LEFT -->
+
+        <!-- RIGHT: ORDER SUMMARY -->
+        <div>
+          <div class="order-summary animate-on-scroll">
+            <div class="order-summary-header">
+              <i class="fas fa-receipt"></i> สรุปรายการจอง
+            </div>
+            <div class="order-summary-body">
+              <img class="summary-tour-img"
+                src="https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=600&q=80" alt="ทัวร์">
+              <div class="summary-tour-name">ปักกิ่ง กำแพงเมืองจีน พระราชวังต้องห้าม 6 วัน 5 คืน</div>
+              <div class="summary-detail"><span><i class="fas fa-calendar" style="color:var(--red)"></i> วันเดินทาง</span><span>15-20 เม.ย. 2026</span></div>
+              <div class="summary-detail"><span><i class="fas fa-plane" style="color:var(--red)"></i> สายการบิน</span><span>Air China</span></div>
+              <div class="summary-detail"><span><i class="fas fa-bed" style="color:var(--red)"></i> ที่พัก</span><span>4 ดาว (5 คืน)</span></div>
+              <div class="summary-detail"><span><i class="fas fa-user" style="color:var(--red)"></i> ผู้ใหญ่</span><span>2 คน</span></div>
+              <hr class="summary-divider">
+              <div class="summary-detail"><span>ผู้ใหญ่ 2 คน × ฿19,900</span><span>฿39,800</span></div>
+              <div class="summary-detail"><span>เด็ก 0 คน</span><span>฿0</span></div>
+              <div class="summary-detail"><span>ค่าบริการ (5%)</span><span>฿1,990</span></div>
+              <div class="summary-detail" style="font-size:0.8rem;color:var(--gray-500)"><span>ภาษีมูลค่าเพิ่ม (รวมแล้ว)</span><span>-</span></div>
+              <hr class="summary-divider">
+              <div class="summary-total">
+                <span>รวมทั้งสิ้น</span>
+                <span class="price" id="summary-total-amount">฿41,790</span>
+              </div>
+
+              <div style="margin-top:1.5rem;background:var(--gold-pale);border-radius:var(--radius-sm);padding:1rem;font-size:0.82rem">
+                <p style="font-weight:700;color:#7a5c00;margin-bottom:0.5rem">
+                  <i class="fas fa-piggy-bank" style="color:var(--gold)"></i> เงินมัดจำ
+                </p>
+                <p style="color:var(--dark-gray)">วางมัดจำขั้นต่ำ: <strong style="color:var(--red)">฿10,000</strong></p>
+                <p style="color:var(--dark-gray)">ชำระส่วนที่เหลือ: ก่อนเดินทาง 30 วัน</p>
+              </div>
+
+              <div style="margin-top:1rem;font-size:0.82rem;color:var(--gray-600)">
+                <div style="display:flex;gap:0.5rem;margin-bottom:0.4rem">
+                  <i class="fas fa-shield-halved" style="color:var(--red)"></i>
+                  <span>ประกันการเดินทาง</span>
+                </div>
+                <div style="display:flex;gap:0.5rem;margin-bottom:0.4rem">
+                  <i class="fas fa-check" style="color:green"></i>
+                  <span>รวมตั๋วเครื่องบิน</span>
+                </div>
+                <div style="display:flex;gap:0.5rem;margin-bottom:0.4rem">
+                  <i class="fas fa-check" style="color:green"></i>
+                  <span>รวมอาหารทุกมื้อ</span>
+                </div>
+                <div style="display:flex;gap:0.5rem">
+                  <i class="fas fa-check" style="color:green"></i>
+                  <span>รวมที่พัก 4 ดาว</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Help Box -->
+          <div style="background:var(--red-pale);border-radius:var(--radius-md);padding:1.5rem;margin-top:1.5rem;text-align:center">
+            <i class="fas fa-headset" style="font-size:1.8rem;color:var(--red);margin-bottom:0.75rem;display:block"></i>
+            <h4 style="font-family:var(--font-th);font-size:1rem;margin-bottom:0.5rem">ต้องการความช่วยเหลือ?</h4>
+            <p style="font-size:0.85rem;color:var(--gray-600);margin-bottom:1rem">ทีมงานพร้อมให้คำปรึกษา 24/7</p>
+            <a href="tel:02-xxx-xxxx" class="btn btn-primary" style="margin-bottom:0.5rem;width:100%;justify-content:center">
+              <i class="fas fa-phone"></i> 02-xxx-xxxx
+            </a>
+            <a href="#" class="btn btn-outline" style="width:100%;justify-content:center;border-color:var(--red)">
+              <i class="fab fa-line"></i> แชทผ่าน Line
+            </a>
+          </div>
+        </div><!-- end RIGHT -->
+
+      </div><!-- end booking-layout -->
+    </div>
+  </section>
+
+  <!-- FOOTER (minimal) -->
+  <footer>
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:2rem;border-top:1px solid rgba(255,255,255,0.08)">
+        <p>© 2026 NP Travel - Tour by Napapat. สงวนลิขสิทธิ์ทุกประการ</p>
+        <div class="footer-bottom-links">
+          <a href="index.html">หน้าแรก</a>
+          <a href="packages.html">แพ็กเกจทัวร์</a>
+          <a href="contact.html">ติดต่อเรา</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top"><i class="fas fa-arrow-up"></i></button>
+
+  <script src="js/main.js"></script>
+  <script>
+    function selectPayment(el) {
+      document.querySelectorAll('.payment-card').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+    function previewSlip(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const preview = document.getElementById('slip-preview');
+      const img = document.getElementById('slip-img');
+      const name = document.getElementById('slip-name');
+      if (file.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = e => { img.src = e.target.result; preview.style.display = 'block'; };
+        reader.readAsDataURL(file);
+      }
+      name.textContent = file.name;
+      preview.style.display = 'block';
+    }
+    function updatePassengers() {
+      const count = parseInt(document.getElementById('booking-adults').value) || 2;
+      const container = document.getElementById('passengers-container');
+      container.innerHTML = '';
+      for (let i = 1; i <= count; i++) {
+        container.innerHTML += `
+          <div class="passenger-block">
+            <div class="passenger-title"><i class="fas fa-user"></i> ผู้โดยสารที่ ${i} ${i===1?'(ผู้จอง)':''}</div>
+            <div class="form-grid">
+              <div class="form-group"><label>ชื่อ (ไทย) <span class="req">*</span></label><input type="text" placeholder="ชื่อ" required></div>
+              <div class="form-group"><label>นามสกุล (ไทย) <span class="req">*</span></label><input type="text" placeholder="นามสกุล" required></div>
+              <div class="form-group"><label>First Name (EN) <span class="req">*</span></label><input type="text" placeholder="First Name" required></div>
+              <div class="form-group"><label>Last Name (EN) <span class="req">*</span></label><input type="text" placeholder="Last Name" required></div>
+              <div class="form-group"><label>วันเกิด <span class="req">*</span></label><input type="date" required></div>
+              <div class="form-group"><label>เลขบัตร/พาสปอร์ต <span class="req">*</span></label><input type="text" placeholder="หมายเลขบัตร" required></div>
+            </div>
+          </div>`;
+      }
+    }
+    function updateTourInfo(val) { /* could update summary based on tour selected */ }
+  </script>
+</body>
+</html>
