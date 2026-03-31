@@ -823,6 +823,7 @@
           <a href="index.html">หน้าแรก</a>
           <a href="packages.html">แพ็กเกจทัวร์</a>
           <a href="contact.html">ติดต่อเรา</a>
+          <a href="admin/login.html" style="opacity:0.4;font-size:0.75rem">Admin</a>
         </div>
       </div>
     </div>
@@ -878,9 +879,17 @@
       const params = new URLSearchParams(window.location.search);
       const tourId = params.get('id');
       if (!tourId) {
-        // No ID — static demo mode; show a demo PDF section
-        // Replace the '#' with your demo PDF URL if desired, or leave hidden
-        document.getElementById('pdf-section').style.display = 'none'; // hide until real data
+        // No ID — static demo mode: show PDF section with demo state
+        const pdfSection = document.getElementById('pdf-section');
+        pdfSection.style.display = 'flex';
+        // Make buttons show "ยังไม่มี PDF" message
+        document.getElementById('btn-view-pdf').onclick = function() {
+          alert('📋 ยังไม่มีไฟล์ PDF สำหรับทัวร์นี้\nกรุณาติดต่อ Admin เพื่อเพิ่มโปรแกรมทัวร์');
+        };
+        document.getElementById('btn-download-pdf').onclick = function(e) {
+          e.preventDefault();
+          alert('📋 ยังไม่มีไฟล์ PDF สำหรับทัวร์นี้\nกรุณาติดต่อ Admin เพื่อเพิ่มโปรแกรมทัวร์');
+        };
         return;
       }
 
